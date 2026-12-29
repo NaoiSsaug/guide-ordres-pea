@@ -1,0 +1,46 @@
+name: Générer les vidéos Manim
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render-manim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installer Cairo, Pango et FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-dev pkg-config libcairo2-dev libpango1.0-dev ffmpeg
+
+      - name: Installer Manim
+        run: |
+          python -m pip install --upgrade pip
+          pip install manim
+
+      - name: Générer et compresser les 7 vidéos
+        run: python generer_videos_ordres_manim.py
+
+      - name: Enregistrer les vidéos dans le dépôt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/*.mp4
+          if git diff --cached --quiet; then
+            echo "Aucune modification à enregistrer."
+          else
+            git commit -m "Ajout / mise à jour des 7 vidéos Manim"
+            git push
+          fi
