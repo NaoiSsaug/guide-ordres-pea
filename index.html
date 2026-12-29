@@ -3,31 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maîtriser ses ordres de bourse — PEA Crédit Agricole (Invest Store Intégral)</title>
+  <title>Ordres PEA Crédit Agricole — Invest Store Intégral (TTE — 80,00 €)</title>
+  <meta name="description" content="Guide pédagogique interactif pour choisir la bonne modalité d'ordre dans le PEA Crédit Agricole (Invest Store Intégral). Exemple suivi : TotalEnergies (TTE — 80,00 €)." />
+  <meta name="theme-color" content="#07303B" />
   <style>
     /* ==========================================================================
-       Variables & Charte Graphique
+       1. VARIABLES & CHARTE GRAPHIQUE
        ========================================================================== */
     :root {
-      --petrol: #0F2A33;
-      --petrol-light: #19414E;
-      --buy: #006E8C;
-      --buy-bg: #EEF7FA;
-      --buy-border: #B8DCE6;
-      --sell: #C8461C;
-      --sell-bg: #FDF2EE;
-      --sell-border: #F2C7B8;
-      --gold: #F2B738;
-      --gold-bg: #FFF9E6;
-      --gold-border: #F2D27C;
-      --bg: #F6F8F9;
+      --petrol: #07303B;
+      --petrol-light: #104654;
+      --ink: #0B2A33;
+      --soft: #4C646C;
+      --bg: #F4F7F8;
       --card: #FFFFFF;
-      --border: #DCE3E8;
-      --text: #1B2B32;
-      --muted: #5A6B73;
+      --border: #D3DFE2;
+      --buy: #00799E;
+      --buy-dark: #005F7D;
+      --buy-pale: #E5F2F7;
+      --buy-border: #B3D9E6;
+      --sell: #CC3D0C;
+      --sell-dark: #A63008;
+      --sell-pale: #FDEDE6;
+      --sell-border: #F4C4B3;
+      --gold: #FFC633;
+      --gold-hover: #FFD257;
+      --gold-pale: #FFF6D6;
+      --gold-border: #F2D06B;
+      --ok: #0E7A56;
+      --ok-pale: #EAF8F2;
       --radius: 12px;
       --radius-sm: 8px;
-      --shadow: 0 2px 8px rgba(15, 42, 51, 0.06);
+      --shadow: 0 2px 10px rgba(7, 48, 59, 0.06);
     }
 
     *, *::before, *::after {
@@ -42,16 +49,30 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      font-size: 15px;
+      color: var(--ink);
+      font-size: 15.5px;
       line-height: 1.5;
       overflow-x: hidden;
     }
 
+    h1, h2, h3, h4, p, ul, ol {
+      margin: 0;
+    }
+
+    a {
+      color: var(--buy);
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
     /* ==========================================================================
-       Header Sticky & Navigation par Onglets
+       2. BARRE SUPÉRIEURE STICKY & ONGLETS
        ========================================================================== */
     .site-header {
       position: sticky;
@@ -59,82 +80,102 @@
       z-index: 100;
       background-color: var(--petrol);
       color: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(15, 42, 51, 0.18);
+      box-shadow: 0 2px 12px rgba(7, 48, 59, 0.22);
     }
 
     .header-inner {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
     .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: #B9CFD6;
-      line-height: 1.2;
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: #BFD5DC;
+      line-height: 1.25;
     }
 
-    .brand .ref-badge {
+    .brand .ref-gold {
       color: var(--gold);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .pdf-btn {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      background-color: var(--gold);
-      color: var(--petrol);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .pdf-btn:hover, .pdf-btn:focus-visible {
-      background-color: #f6c453;
+    .btn-pill:hover, .btn-pill:focus-visible {
       transform: translateY(-1px);
       outline: 2px solid #FFFFFF;
       outline-offset: 2px;
     }
 
-    .pdf-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
+    .btn-sim {
+      background-color: var(--buy);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    /* Barre d'onglets */
+    .btn-sim:hover {
+      background-color: #008DB8;
+      box-shadow: 0 3px 10px rgba(0, 121, 158, 0.35);
+    }
+
+    .btn-pdf {
+      background-color: var(--gold);
+      color: var(--petrol);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-pdf:hover {
+      background-color: var(--gold-hover);
+      box-shadow: 0 3px 10px rgba(255, 198, 51, 0.35);
+    }
+
+    /* Barre de 5 onglets */
     .tabs-bar {
       background-color: #FFFFFF;
       border-bottom: 1px solid var(--border);
     }
 
     .tabs-list {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       overflow-x: auto;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
-      padding: 0 6px;
+      padding: 0 8px;
     }
 
     .tabs-list::-webkit-scrollbar {
@@ -146,11 +187,11 @@
       background: none;
       border: none;
       border-bottom: 3px solid transparent;
-      color: var(--muted);
+      color: var(--soft);
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 12px 12px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px 10px;
       cursor: pointer;
       white-space: nowrap;
       flex: 1 0 auto;
@@ -160,13 +201,12 @@
 
     .tab-btn:hover {
       color: var(--petrol);
-      background-color: #F4F7F8;
+      background-color: #F4F8F9;
     }
 
     .tab-btn[aria-selected="true"] {
       color: var(--petrol);
       border-bottom-color: var(--petrol);
-      font-weight: 700;
     }
 
     .tab-btn[data-tab="acheter"][aria-selected="true"] {
@@ -180,24 +220,24 @@
     }
 
     /* ==========================================================================
-       Conteneur Principal & Panneaux
+       3. CONTENEUR PRINCIPAL & PANNEAUX
        ========================================================================== */
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px 14px 40px;
+      padding: 18px 16px 44px;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeIn 0.2s ease;
+      animation: fadeSlide 0.18s ease;
     }
 
     .tab-panel.active {
       display: block;
     }
 
-    @keyframes fadeIn {
+    @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -207,132 +247,141 @@
     }
 
     .section-intro h2 {
-      margin: 0 0 4px;
-      font-size: 19px;
+      font-size: 21px;
+      font-weight: 800;
       color: var(--petrol);
       line-height: 1.25;
+      margin-bottom: 4px;
     }
 
     .section-intro p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
+      font-size: 14.5px;
+      color: var(--soft);
     }
 
     /* ==========================================================================
-       Cartes & Badges
+       4. CARTES, BADGES & ENCADRÉS
        ========================================================================== */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
     .card-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
     .card-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--petrol);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .num-circle {
+    .num-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #FFFFFF;
       background-color: var(--petrol);
       flex-shrink: 0;
     }
 
-    .num-circle.buy { background-color: var(--buy); }
-    .num-circle.sell { background-color: var(--sell); }
+    .num-badge.buy { background-color: var(--buy); }
+    .num-badge.sell { background-color: var(--sell); }
 
     .badge {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .badge-buy { background: var(--buy-bg); color: var(--buy); border: 1px solid var(--buy-border); }
-    .badge-sell { background: var(--sell-bg); color: var(--sell); border: 1px solid var(--sell-border); }
-    .badge-gold { background: var(--gold-bg); color: #8A5D00; border: 1px solid var(--gold-border); }
-    .badge-petrol { background: #E9EFF1; color: var(--petrol); border: 1px solid #C8D6DC; }
+    .badge-buy { background: var(--buy-pale); color: var(--buy-dark); border: 1px solid var(--buy-border); }
+    .badge-sell { background: var(--sell-pale); color: var(--sell-dark); border: 1px solid var(--sell-border); }
+    .badge-gold { background: var(--gold-pale); color: #7A5200; border: 1px solid var(--gold-border); }
+    .badge-petrol { background: #E9F0F2; color: var(--petrol); border: 1px solid var(--border); }
 
-    /* Encadrés d'alerte / conseil */
     .callout {
       border-radius: var(--radius-sm);
-      padding: 11px 13px;
-      font-size: 13.5px;
-      margin-top: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-top: 12px;
     }
 
-    .callout strong { font-weight: 700; }
-
     .callout-warn {
-      background: var(--sell-bg);
+      background: var(--sell-pale);
       border-left: 4px solid var(--sell);
-      color: #6B230D;
+      color: #6B2007;
     }
 
     .callout-info {
-      background: var(--buy-bg);
+      background: var(--buy-pale);
       border-left: 4px solid var(--buy);
-      color: #0A4354;
+      color: #074254;
     }
 
-    .callout-gold {
-      background: var(--gold-bg);
-      border: 1px solid var(--gold-border);
+    .callout-dark {
+      background: var(--petrol);
+      color: #FFFFFF;
       border-left: 4px solid var(--gold);
-      color: #5C3D00;
+    }
+
+    .callout-dark strong {
+      color: var(--gold);
+    }
+
+    .clean-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .clean-list li + li {
+      margin-top: 6px;
     }
 
     /* ==========================================================================
-       Assistant Interactif (Onglet 1)
+       5. ASSISTANT INTERACTIF — RÈGLE DES 3 TIROIRS (ONGLET 1)
        ========================================================================== */
     .wizard-step {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .wizard-label {
-      font-size: 13px;
-      font-weight: 700;
+    .wizard-q {
+      font-size: 12.5px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin: 0 0 8px;
+      letter-spacing: 0.05em;
+      color: var(--soft);
+      margin-bottom: 8px;
     }
 
     .choice-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 8px;
+      gap: 9px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 620px) {
       .choice-grid.cols-2 { grid-template-columns: 1fr 1fr; }
       .choice-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
     }
@@ -341,13 +390,13 @@
       appearance: none;
       width: 100%;
       text-align: left;
-      background: #F8FAFB;
+      background: #F7FAFB;
       border: 2px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       font-family: inherit;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .choice-btn:hover {
@@ -357,103 +406,165 @@
 
     .choice-btn.selected {
       border-color: var(--petrol);
-      background: #EDF4F6;
+      background: #EAF2F4;
       box-shadow: 0 0 0 1px var(--petrol);
     }
 
-    .choice-btn .choice-title {
+    .choice-title {
       display: block;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--petrol);
     }
 
-    .choice-btn .choice-sub {
+    .choice-sub {
       display: block;
       font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
+      color: var(--soft);
+      margin-top: 3px;
     }
 
     .result-box {
-      margin-top: 14px;
       border-radius: var(--radius);
       border: 2px solid var(--petrol);
-      background: #FFFFFF;
       overflow: hidden;
+      background: #FFFFFF;
     }
 
-    .result-header {
-      padding: 12px 16px;
-      color: #FFFFFF;
+    .result-box.tiroir-2 { border-color: var(--sell); }
+    .result-box.tiroir-3 { border-color: var(--buy); }
+
+    .result-head {
       background: var(--petrol);
+      color: #FFFFFF;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .result-header.tiroir-2 { background: var(--sell); }
-    .result-header.tiroir-3 { background: var(--buy); }
+    .result-box.tiroir-2 .result-head { background: var(--sell); }
+    .result-box.tiroir-3 .result-head { background: var(--buy); }
 
-    .result-header h3 {
-      margin: 0;
-      font-size: 16px;
+    .result-head h3 {
+      font-size: 16.5px;
+      font-weight: 800;
     }
 
     .result-body {
-      padding: 14px 16px;
+      padding: 16px;
     }
 
-    .pill-list {
-      margin: 10px 0 0;
-      padding: 0;
+    .rule-pills {
       list-style: none;
+      padding: 0;
+      margin-top: 12px;
       display: grid;
       gap: 8px;
     }
 
-    .pill-list li {
-      font-size: 13.5px;
-      padding: 8px 10px;
+    .rule-pills li {
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
-      background: #F6F8F9;
+      font-size: 13.5px;
     }
 
-    .pill-list li.ok {
-      border-left: 3px solid #1E7E4E;
-      background: #F1F9F5;
+    .rule-pills li.ok {
+      background: var(--ok-pale);
+      border-left: 4px solid var(--ok);
     }
 
-    .pill-list li.no {
-      border-left: 3px solid var(--sell);
-      background: var(--sell-bg);
+    .rule-pills li.no {
+      background: var(--sell-pale);
+      border-left: 4px solid var(--sell);
     }
 
     /* ==========================================================================
-       SVG & Mini-Écrans CA & Carnet d'Ordres
+       6. ÉCHELLE VISUELLE CLIQUABLE (ONGLET 1)
+       ========================================================================== */
+    .ladder {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ladder-btn {
+      appearance: none;
+      width: 100%;
+      padding: 0;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: 82px 1fr auto;
+      align-items: stretch;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ladder-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--petrol);
+      box-shadow: 0 3px 10px rgba(7, 48, 59, 0.08);
+    }
+
+    .ladder-px {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #FFFFFF;
+      padding: 10px 6px;
+    }
+
+    .ladder-px.sell { background: var(--sell); }
+    .ladder-px.buy { background: var(--buy); }
+    .ladder-px.ref { background: var(--gold); color: var(--petrol); }
+
+    .ladder-txt {
+      padding: 10px 12px;
+    }
+
+    .ladder-txt strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--petrol);
+    }
+
+    .ladder-txt span {
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .ladder-go {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--soft);
+    }
+
+    /* ==========================================================================
+       7. SCHÉMAS SVG, CHAMPS APPLI CA & CARNETS D'ORDRES
        ========================================================================== */
     .svg-wrap {
       margin: 12px 0;
-      background: #FAFBFD;
-      border: 1px solid #E5ECF0;
+      background: #FAFDFE;
+      border: 1px solid #DFEAEF;
       border-radius: var(--radius-sm);
       padding: 8px;
-      overflow: hidden;
     }
 
-    .svg-wrap svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-    }
-
-    /* Simulation champs appli CA */
     .ca-fields {
-      background: #F4F7F8;
-      border: 1px solid #D5E0E5;
+      background: #F4F8F9;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       margin: 10px 0;
@@ -466,19 +577,19 @@
       justify-content: space-between;
       align-items: center;
       background: #FFFFFF;
-      border: 1px solid #CFDCE2;
+      border: 1px solid #CFDCE0;
       border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 13.5px;
+      padding: 7px 11px;
+      font-size: 14px;
     }
 
     .ca-field-label {
-      color: var(--muted);
+      color: var(--soft);
       font-weight: 600;
     }
 
     .ca-field-val {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--petrol);
     }
 
@@ -486,145 +597,100 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--petrol);
     }
 
-    .ca-checkbox {
-      width: 16px;
-      height: 16px;
-      border: 2px solid var(--buy);
+    .ca-box {
+      width: 17px;
+      height: 17px;
+      border: 2px solid var(--sell);
       border-radius: 4px;
+      background: #FFFFFF;
+      color: var(--sell);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #FFFFFF;
-      color: var(--buy);
       font-size: 11px;
       font-weight: 900;
     }
 
-    /* Mini carnet d'ordres */
     .orderbook {
       margin: 12px 0;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      font-size: 13px;
+      font-size: 13.5px;
     }
 
     .ob-head {
-      background: #EDF2F5;
-      padding: 7px 10px;
+      background: #EAF1F4;
+      padding: 8px 12px;
       font-weight: 700;
       color: var(--petrol);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .ob-row {
       display: grid;
-      grid-template-columns: 74px 1fr 90px;
+      grid-template-columns: 76px 1fr 104px;
       align-items: center;
-      gap: 8px;
-      padding: 7px 10px;
-      border-top: 1px solid #EDF2F5;
+      gap: 10px;
+      padding: 8px 12px;
+      border-top: 1px solid #EDF3F5;
     }
 
-    .ob-price { font-weight: 700; }
+    .ob-price { font-weight: 800; color: var(--petrol); }
+
     .ob-bar-bg {
-      height: 12px;
-      background: #EEF2F5;
+      height: 13px;
+      background: #EDF3F5;
       border-radius: 999px;
       overflow: hidden;
+      display: flex;
     }
-    .ob-bar-fill {
+
+    .ob-fill-buy { background: var(--buy); height: 100%; }
+    .ob-fill-sell { background: var(--sell); height: 100%; }
+    .ob-fill-wait {
+      background: repeating-linear-gradient(45deg, #B9CAD0, #B9CAD0 5px, #E0EAEE 5px, #E0EAEE 10px);
       height: 100%;
-      border-radius: 999px;
     }
-    .ob-bar-fill.buy { background: var(--buy); }
-    .ob-bar-fill.sell { background: var(--sell); }
-    .ob-bar-fill.wait { background: repeating-linear-gradient(45deg, #B8C7CE, #B8C7CE 4px, #DCE5E9 4px, #DCE5E9 8px); }
 
     .ob-qty {
       text-align: right;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--soft);
       font-size: 12.5px;
     }
 
     .ob-foot {
-      background: #F8FAFB;
+      background: #F7FAFB;
       border-top: 1px solid var(--border);
-      padding: 8px 10px;
-      font-weight: 700;
-      color: var(--petrol);
-    }
-
-    /* ==========================================================================
-       Échelle visuelle Acheter vs Vendre (Onglet 1)
-       ========================================================================== */
-    .scale-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .scale-row {
-      display: grid;
-      grid-template-columns: 74px 1fr;
-      align-items: stretch;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .scale-price {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 10px 6px;
-      color: #FFFFFF;
-    }
-
-    .scale-price.sell { background: var(--sell); }
-    .scale-price.buy { background: var(--buy); }
-    .scale-price.ref { background: var(--gold); color: var(--petrol); }
-
-    .scale-desc {
       padding: 9px 12px;
-      background: #FFFFFF;
-      font-size: 13.5px;
-    }
-
-    .scale-desc strong {
-      display: block;
+      font-weight: 800;
       color: var(--petrol);
     }
 
-    .scale-desc span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
     /* ==========================================================================
-       Outils Interactifs (Onglet 4)
+       8. OUTILS INTERACTIFS (ONGLET 4)
        ========================================================================== */
     .tool-box {
       background: #F4F8FA;
-      border: 1px solid #CBE0E8;
+      border: 1px solid var(--buy-border);
       border-radius: var(--radius-sm);
-      padding: 14px;
-      margin: 12px 0;
+      padding: 16px;
+      margin: 14px 0;
     }
 
     .tool-box h4 {
-      margin: 0 0 10px;
-      font-size: 14.5px;
+      font-size: 15.5px;
+      font-weight: 800;
       color: var(--petrol);
+      margin-bottom: 10px;
     }
 
     .input-group {
@@ -634,18 +700,19 @@
     .input-group label {
       display: flex;
       justify-content: space-between;
-      font-size: 13.5px;
-      font-weight: 600;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--petrol);
       margin-bottom: 5px;
     }
 
-    .num-input {
+    .price-input {
       width: 100%;
-      max-width: 180px;
+      max-width: 190px;
       padding: 9px 12px;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--petrol);
       border: 2px solid var(--buy);
       border-radius: var(--radius-sm);
@@ -660,15 +727,15 @@
       height: 24px;
     }
 
-    .calc-grid {
+    .stats-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 10px;
     }
 
-    @media (min-width: 520px) {
-      .calc-grid { grid-template-columns: 1fr 1fr; }
-      .calc-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 600px) {
+      .stats-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
     }
 
     .stat-card {
@@ -678,14 +745,14 @@
       padding: 10px 12px;
     }
 
-    .stat-card .stat-label {
+    .stat-label {
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
       text-transform: uppercase;
+      color: var(--soft);
     }
 
-    .stat-card .stat-val {
+    .stat-val {
       font-size: 17px;
       font-weight: 800;
       color: var(--petrol);
@@ -694,41 +761,74 @@
 
     .stat-card.buy .stat-val { color: var(--buy); }
     .stat-card.sell .stat-val { color: var(--sell); }
-    .stat-card.ok .stat-val { color: #1E7E4E; }
+    .stat-card.ok .stat-val { color: var(--ok); }
 
-    /* ==========================================================================
-       Onglet 5 : Mémo, Validité & Règles d'Or
-       ========================================================================== */
-    .memo-grid {
+    .advice-grid {
       display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
+      margin-top: 14px;
     }
 
     @media (min-width: 680px) {
-      .memo-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .advice-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .memo-item {
+    .advice-card {
+      background: #F8FBFC;
       border: 1px solid var(--border);
+      border-top: 3px solid var(--sell);
       border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      background: #FFFFFF;
+      padding: 12px;
+      font-size: 13.5px;
     }
 
-    .memo-want {
-      font-size: 13.5px;
-      font-weight: 700;
+    .advice-card strong {
+      display: block;
       color: var(--petrol);
       margin-bottom: 4px;
+      font-size: 14px;
     }
 
-    .memo-action {
-      font-size: 13px;
-      color: var(--text);
+    /* ==========================================================================
+       9. TABLEAU MÉMO, VALIDITÉ, 3 RÈGLES D'OR & CTA
+       ========================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
     }
 
-    .memo-action .tag {
+    .memo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 540px;
+    }
+
+    .memo-table th {
+      background: var(--petrol);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
       font-weight: 700;
+    }
+
+    .memo-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .memo-table tr.row-buy td:first-child {
+      background: var(--buy-pale);
+      color: var(--buy-dark);
+      font-weight: 800;
+    }
+
+    .memo-table tr.row-sell td:first-child {
+      background: var(--sell-pale);
+      color: var(--sell-dark);
+      font-weight: 800;
     }
 
     .validity-list {
@@ -739,19 +839,19 @@
 
     .validity-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: flex-start;
-      padding: 9px 11px;
-      background: #F8FAFB;
+      padding: 10px 12px;
+      background: #F7FAFB;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     .validity-name {
-      font-weight: 700;
+      font-weight: 800;
       color: var(--petrol);
-      min-width: 122px;
+      min-width: 130px;
       flex-shrink: 0;
     }
 
@@ -761,13 +861,14 @@
       margin-top: 10px;
     }
 
-    .rule-card {
+    .rule-item {
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      padding: 12px;
+      padding: 12px 14px;
       background: #FFFFFF;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
       border-radius: var(--radius-sm);
     }
 
@@ -785,61 +886,76 @@
       flex-shrink: 0;
     }
 
-    .rule-text strong {
+    .rule-body strong {
       display: block;
       color: var(--petrol);
       margin-bottom: 2px;
       font-size: 14.5px;
     }
 
-    .rule-text p {
-      margin: 0;
+    .rule-body p {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--soft);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--petrol) 0%, var(--petrol-light) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .cta-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .cta-box p {
+      font-size: 13.5px;
+      color: #CDE0E6;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Footer */
     .site-footer {
-      max-width: 920px;
-      margin: 12px auto 0;
-      padding: 16px 14px 32px;
+      max-width: 980px;
+      margin: 8px auto 0;
+      padding: 16px 16px 34px;
       border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--soft);
       text-align: center;
       line-height: 1.5;
-    }
-
-    .clean-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-    }
-
-    .clean-list li + li {
-      margin-top: 5px;
     }
   </style>
 </head>
 <body>
 
   <!-- ======================================================================
-       HEADER STICKY + ONGLETS
+       BARRE SUPÉRIEURE STICKY + NAVIGATION PAR ONGLETS
        ====================================================================== -->
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
         <h1>Ordres PEA Crédit Agricole</h1>
-        <p>Exemple suivi : TotalEnergies (<span class="ref-badge">TTE — 80,00 €</span>)</p>
+        <p>Exemple suivi : TotalEnergies (<span class="ref-gold">TTE — 80,00 €</span>)</p>
       </div>
-      <a class="pdf-btn" href="./guide-ordres-pea-ca.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        PDF (8 pages)
-      </a>
+      <div class="header-actions">
+        <a class="btn-pill btn-sim" href="./simulateur.html">▶ Simulateur &amp; Exam</a>
+        <a class="btn-pill btn-pdf" href="./guide-ordres-pea-ca.pdf" target="_blank" rel="noopener">⬇ PDF (8 pages)</a>
+      </div>
     </div>
 
     <nav class="tabs-bar" aria-label="Sections du guide">
@@ -856,7 +972,7 @@
   <main class="container">
 
     <!-- ====================================================================
-         ONGLET 1 : DÉCIDER (10s)
+         1. ONGLET : DÉCIDER (10s)
          ==================================================================== -->
     <section id="panel-decider" class="tab-panel active" role="tabpanel" aria-labelledby="tab-decider">
       <div class="section-intro">
@@ -867,13 +983,13 @@
       <!-- Assistant Interactif -->
       <div class="card">
         <div class="wizard-step">
-          <p class="wizard-label">Question 1 — Quel titre traitez-vous ?</p>
+          <p class="wizard-q">Question 1 — Quel titre traitez-vous ?</p>
           <div class="choice-grid cols-2">
-            <button type="button" class="choice-btn" id="btn-asset-etf" data-asset="etf">
+            <button type="button" class="choice-btn" data-asset="etf">
               <span class="choice-title">Un ETF (Cœur PEA)</span>
               <span class="choice-sub">WPEA, ESE, PUST, ETZ, PTPXE</span>
             </button>
-            <button type="button" class="choice-btn selected" id="btn-asset-action" data-asset="action">
+            <button type="button" class="choice-btn selected" data-asset="action">
               <span class="choice-title">Une action individuelle</span>
               <span class="choice-sub">TotalEnergies, STMicroelectronics, Danone…</span>
             </button>
@@ -881,129 +997,142 @@
         </div>
 
         <div class="wizard-step" id="wizard-q2">
-          <p class="wizard-label">Question 2 — Que se passe-t-il sur cette action ?</p>
+          <p class="wizard-q">Question 2 — Que se passe-t-il sur cette action ?</p>
           <div class="choice-grid cols-3">
             <button type="button" class="choice-btn selected" data-scenario="calme">
-              <span class="choice-title">Calme / Repli / Purge</span>
-              <span class="choice-sub">Achat sur repli ou vente cible</span>
+              <span class="choice-title">Calme, repli ou purge</span>
+              <span class="choice-sub">Achat plus bas, vente cible ou allègement sous PRU</span>
             </button>
             <button type="button" class="choice-btn" data-scenario="hausse">
-              <span class="choice-title">Forte hausse (RSI ≥ 72)</span>
-              <span class="choice-sub">Déjà en nette plus-value</span>
+              <span class="choice-title">Forte hausse, déjà en gain</span>
+              <span class="choice-sub">Nette plus-value ou surchauffe RSI ≥ 72</span>
             </button>
             <button type="button" class="choice-btn" data-scenario="coup">
               <span class="choice-title">Coup court terme</span>
-              <span class="choice-sub">Rebond ponctuel à encadrer</span>
+              <span class="choice-sub">Rebond ponctuel à encadrer dès l'achat</span>
             </button>
           </div>
         </div>
 
-        <!-- Résultat dynamique -->
         <div id="wizard-result" aria-live="polite"></div>
       </div>
 
-      <!-- Échelle visuelle Acheter vs Vendre -->
+      <!-- Échelle visuelle cliquable -->
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">L'échelle visuelle : Acheter vs Vendre</h3>
+          <h3 class="card-title">Votre prix décide de la case</h3>
           <span class="badge badge-gold">Base TTE = 80,00 €</span>
         </div>
-        <p style="margin:0 0 8px; font-size:13.5px; color:var(--muted);">La case à cocher dépend toujours de la position de votre prix par rapport au cours actuel.</p>
+        <p style="font-size:14px; color:var(--soft);">Cliquez sur un niveau pour ouvrir directement la fiche correspondante.</p>
 
-        <div class="scale-list">
-          <div class="scale-row">
-            <div class="scale-price sell">82,00 €</div>
-            <div class="scale-desc">
+        <div class="ladder">
+          <button type="button" class="ladder-btn" data-jump-tab="vendre" data-jump-id="v-limite">
+            <span class="ladder-px sell">82,00 €</span>
+            <span class="ladder-txt">
               <strong>VENDRE → Cours limité</strong>
               <span>Vendre plus cher, sur un objectif de hausse.</span>
-            </div>
-          </div>
-          <div class="scale-row">
-            <div class="scale-price buy">81,00 €</div>
-            <div class="scale-desc">
+            </span>
+            <span class="ladder-go">Voir →</span>
+          </button>
+
+          <button type="button" class="ladder-btn" data-jump-tab="acheter" data-jump-id="a-plage">
+            <span class="ladder-px buy">81,00 €</span>
+            <span class="ladder-txt">
               <strong>ACHETER → Seuil ou Plage de déclenchement</strong>
               <span>Acheter uniquement si le cours monte et casse une résistance.</span>
-            </div>
-          </div>
-          <div class="scale-row">
-            <div class="scale-price ref">80,00 €</div>
-            <div class="scale-desc">
+            </span>
+            <span class="ladder-go">Voir →</span>
+          </button>
+
+          <button type="button" class="ladder-btn" data-jump-tab="acheter" data-jump-id="a-meilleure">
+            <span class="ladder-px ref">80,00 €</span>
+            <span class="ladder-txt">
               <strong>COURS ACTUEL → Meilleure limite ou Au marché</strong>
               <span>Agir tout de suite (acheter ou vendre immédiatement).</span>
-            </div>
-          </div>
-          <div class="scale-row">
-            <div class="scale-price sell">79,00 €</div>
-            <div class="scale-desc">
+            </span>
+            <span class="ladder-go">Voir →</span>
+          </button>
+
+          <button type="button" class="ladder-btn" data-jump-tab="vendre" data-jump-id="v-seuil">
+            <span class="ladder-px sell">79,00 €</span>
+            <span class="ladder-txt">
               <strong>VENDRE → Seuil ou Plage de déclenchement</strong>
-              <span>Vendre uniquement si le cours baisse (vrai stop-loss).</span>
-            </div>
-          </div>
-          <div class="scale-row">
-            <div class="scale-price buy">78,00 €</div>
-            <div class="scale-desc">
+              <span>Vendre si le cours baisse : le vrai stop-loss.</span>
+            </span>
+            <span class="ladder-go">Voir →</span>
+          </button>
+
+          <button type="button" class="ladder-btn" data-jump-tab="acheter" data-jump-id="a-limite">
+            <span class="ladder-px buy">78,00 €</span>
+            <span class="ladder-txt">
               <strong>ACHETER → Cours limité</strong>
               <span>Acheter moins cher, sur un repli (filet d'achat).</span>
-            </div>
-          </div>
+            </span>
+            <span class="ladder-go">Voir →</span>
+          </button>
         </div>
       </div>
 
       <!-- Pourquoi jamais de stop sur un ETF -->
-      <div class="card" style="border-color: var(--gold-border); background: #FFFDF7;">
+      <div class="card" style="border-color: var(--gold-border); background: #FFFDF6;">
         <div class="card-header">
           <h3 class="card-title">Pourquoi jamais de stop sur un ETF ?</h3>
           <span class="badge badge-gold">Règle absolue</span>
         </div>
 
         <div class="svg-wrap" style="background:#FFFFFF;">
-          <svg viewBox="0 0 360 155" role="img" aria-label="Graphique d'un ETF qui respire de moins 4 pour cent, touche un stop et repart à la hausse sans vous">
-            <rect x="0" y="0" width="360" height="155" fill="#FFFFFF"/>
-            <!-- Grille légère -->
-            <line x1="16" y1="35" x2="344" y2="35" stroke="#EEF2F5" stroke-width="1"/>
-            <line x1="16" y1="75" x2="344" y2="75" stroke="#EEF2F5" stroke-width="1"/>
-            <!-- Ligne stop -->
-            <line x1="16" y1="112" x2="180" y2="112" stroke="#C8461C" stroke-width="2" stroke-dasharray="6,4"/>
-            <!-- Courbe ETF -->
-            <polyline points="20,96 52,80 76,88 115,62 145,84 166,112 200,86 226,95 275,46 300,56 338,20" fill="none" stroke="#0F2A33" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-            <!-- Flèche -4% -->
-            <line x1="115" y1="65" x2="115" y2="109" stroke="#5A6B73" stroke-width="1.4"/>
-            <line x1="110" y1="65" x2="120" y2="65" stroke="#5A6B73" stroke-width="1.4"/>
-            <line x1="110" y1="109" x2="120" y2="109" stroke="#5A6B73" stroke-width="1.4"/>
-            <text x="106" y="92" text-anchor="end" font-size="12" font-weight="700" fill="#0F2A33">−4 %</text>
-            <!-- Point stop touché -->
-            <circle cx="166" cy="112" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="166" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#C8461C">Stop touché : vendu</text>
-            <!-- Étiquette rebond -->
-            <rect x="218" y="102" width="130" height="36" rx="6" fill="#FFF9E6" stroke="#F2B738" stroke-width="1.2"/>
-            <text x="283" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F2A33">L'ETF repart,</text>
-            <text x="283" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8461C">sans vous.</text>
+          <svg viewBox="0 0 380 155" role="img" aria-label="ETF qui respire de moins 4 pour cent, touche un stop et repart sans vous">
+            <rect x="0" y="0" width="380" height="155" fill="#FFFFFF" />
+            <line x1="16" y1="35" x2="364" y2="35" stroke="#EEF3F5" stroke-width="1" />
+            <line x1="16" y1="75" x2="364" y2="75" stroke="#EEF3F5" stroke-width="1" />
+            <line x1="16" y1="114" x2="195" y2="114" stroke="#CC3D0C" stroke-width="2.2" stroke-dasharray="6,4" />
+            <polyline points="20,96 56,78 82,86 122,60 152,85 174,114 210,84 240,94 290,46 318,55 358,18" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+            <line x1="122" y1="63" x2="122" y2="111" stroke="#4C646C" stroke-width="1.5" />
+            <line x1="116" y1="63" x2="128" y2="63" stroke="#4C646C" stroke-width="1.5" />
+            <line x1="116" y1="111" x2="128" y2="111" stroke="#4C646C" stroke-width="1.5" />
+            <text x="112" y="92" text-anchor="end" font-size="12.5" font-weight="700" fill="#0B2A33">−4 %</text>
+            <circle cx="174" cy="114" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2" />
+            <text x="174" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#CC3D0C">Stop touché : vendu</text>
+            <rect x="234" y="102" width="132" height="38" rx="6" fill="#FFF6D6" stroke="#FFC633" stroke-width="1.3" />
+            <text x="300" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A33">L'ETF repart,</text>
+            <text x="300" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#CC3D0C">sans vous.</text>
           </svg>
         </div>
 
         <ul class="clean-list">
-          <li><strong>1. Il respire :</strong> un ETF Monde ou Nasdaq recule fréquemment de <strong>3 à 6 %</strong> sans changer de tendance. Un stop vous sort au creux et vous ratez le rebond.</li>
-          <li><strong>2. L'ouverture est piégeuse :</strong> à 9h00 ou lors d'une annonce américaine, les prix s'écartent. Un seuil déclenche alors une vente <em>Au marché</em> au mauvais prix.</li>
-          <li><strong>3. Doubles frais :</strong> vendre par erreur puis devoir racheter double les frais de courtage.</li>
-          <li><strong>4. Blocage des parts :</strong> un <em>Ordre tactique</em> engage vos parts d'ETF dans le carnet jusqu'à <strong>1 an</strong>.</li>
+          <li><strong>Respiration normale (3 à 6 %) :</strong> un ETF Monde ou Nasdaq recule souvent sans changer de tendance long terme. Un stop vous sort au creux et vous ratez le rebond.</li>
+          <li><strong>Ouverture 9h00 piégeuse :</strong> à l'ouverture ou lors d'une annonce US, les fourchettes s'écartent ; un seuil déclenche alors une vente <em>Au marché</em> au mauvais prix.</li>
+          <li><strong>Frais doublés :</strong> vendre par erreur puis racheter double les frais de courtage.</li>
+          <li><strong>Parts bloquées 1 an :</strong> un <em>Ordre tactique</em> engage vos parts d'ETF dans le carnet pendant un an glissant.</li>
         </ul>
+      </div>
+
+      <!-- Appel à l'action Simulateur -->
+      <div class="cta-box">
+        <div>
+          <h3>Prêt à pratiquer ?</h3>
+          <p>Testez vos réglages sur le faux écran Crédit Agricole (7 ateliers guidés + 8 cas pièges).</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-pill btn-sim" href="./simulateur.html">▶ Ouvrir le Simulateur &amp; Coin Exam</a>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ONGLET 2 : ACHETER
+         2. ONGLET : ACHETER
          ==================================================================== -->
     <section id="panel-acheter" class="tab-panel" role="tabpanel" aria-labelledby="tab-acheter">
       <div class="section-intro">
         <h2>Écran « Acheter » — 3. Modalités</h2>
-        <p>Les 5 cases dans l'ordre exact de l'application Crédit Agricole, illustrées sur TotalEnergies à <strong>80,00 €</strong>.</p>
+        <p>Les 5 cases dans l'ordre exact de l'application Crédit Agricole, pour TotalEnergies à <strong>80,00 €</strong>.</p>
       </div>
 
       <!-- 1. Cours limité -->
-      <article class="card">
+      <article class="card" id="a-limite">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle buy">1</span> Cours limité</h3>
-          <span class="badge badge-buy">Prioritaire (~90 %)</span>
+          <h3 class="card-title"><span class="num-badge buy">1</span> Cours limité</h3>
+          <span class="badge badge-buy">~90 % des ordres</span>
         </div>
         <div class="ca-fields">
           <div class="ca-field-row">
@@ -1011,94 +1140,70 @@
             <span class="ca-field-val">78,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">Vous achetez à <strong>78,00 € ou moins cher</strong>, jamais plus. L'ordre attend patiemment que TotalEnergies baisse jusque-là. À privilégier pour acheter sur un repli (filet d'achat).</p>
+        <p>Vous achetez à <strong>78,00 € ou moins cher</strong>, jamais plus. L'ordre attend que TotalEnergies baisse jusque-là.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 130" role="img" aria-label="Achat cours limité à 78 euros sur TTE à 80 euros">
-            <rect x="0" y="0" width="360" height="130" fill="#FAFBFD"/>
-            <line x1="14" y1="30" x2="346" y2="30" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <line x1="14" y1="98" x2="346" y2="98" stroke="#006E8C" stroke-width="2"/>
-            <!-- Badge 80 € -->
-            <rect x="10" y="18" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <!-- Courbe -->
-            <polyline points="74,30 112,24 148,54 182,76 208,98" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="208,98 250,82 295,68 340,52" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="208" cy="98" r="6" fill="#006E8C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="208" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#006E8C">Achat exécuté</text>
-            <!-- Badge 78 € -->
-            <rect x="284" y="87" width="64" height="22" rx="4" fill="#006E8C"/>
-            <text x="316" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">78,00 €</text>
-            <text x="16" y="91" font-size="11" font-weight="600" fill="#006E8C">Votre limite</text>
+          <svg viewBox="0 0 380 130" role="img" aria-label="Achat Cours limité à 78 euros sur TTE à 80 euros">
+            <rect x="0" y="0" width="380" height="130" fill="#FAFDFE" />
+            <line x1="14" y1="30" x2="366" y2="30" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="14" y1="98" x2="366" y2="98" stroke="#00799E" stroke-width="2.2" />
+            <rect x="10" y="18" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,30 116,24 156,56 190,76 218,98" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="218,98 264,80 310,66 356,50" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="218" cy="98" r="6" fill="#00799E" stroke="#FFFFFF" stroke-width="2" />
+            <text x="218" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#00799E">Achat exécuté</text>
+            <rect x="300" y="87" width="66" height="22" rx="4" fill="#00799E" />
+            <text x="333" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">78,00 €</text>
+            <text x="16" y="90" font-size="11.5" font-weight="700" fill="#00799E">Votre limite</text>
           </svg>
         </div>
         <div class="callout callout-warn">
-          <strong>Piège :</strong> une limite d'achat saisie à <strong>81,00 €</strong> (au-dessus du cours actuel de 80,00 €) achète <strong>aussitôt</strong> au prix du marché (~80,00 €).
+          <strong>Piège :</strong> une limite à <strong>81,00 €</strong> (au-dessus du cours actuel) achète <strong>aussitôt</strong> vers 80,00 €.
         </div>
       </article>
 
       <!-- 2. Au marché -->
-      <article class="card">
+      <article class="card" id="a-marche">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle buy">2</span> Au marché</h3>
+          <h3 class="card-title"><span class="num-badge buy">2</span> Au marché</h3>
           <span class="badge badge-petrol">Aucun prix à saisir</span>
         </div>
-        <p style="margin:0; font-size:14px;">Vous achetez tout, tout de suite, <strong>quel que soit le prix</strong>. L'ordre passe d'un vendeur au suivant dans le carnet jusqu'à remplir votre quantité.</p>
+        <p>Vous achetez tout, tout de suite, <strong>quel que soit le prix</strong>. L'ordre consomme les vendeurs du carnet les uns après les autres.</p>
         <div class="orderbook">
-          <div class="ob-head">
-            <span>Carnet vendeurs (vous demandez 100 titres)</span>
-            <span>Exécuté</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">80,02 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill buy" style="width:100%;"></div></div>
-            <span class="ob-qty">60 titres</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">80,05 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill buy" style="width:50%;"></div></div>
-            <span class="ob-qty">30 titres</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">80,12 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill buy" style="width:18%;"></div></div>
-            <span class="ob-qty">10 titres</span>
-          </div>
-          <div class="ob-foot">Résultat : 100 achetés — prix moyen 80,04 €</div>
+          <div class="ob-head"><span>Carnet vendeurs — 100 titres demandés</span><span>Exécuté</span></div>
+          <div class="ob-row"><span class="ob-price">80,02 €</span><div class="ob-bar-bg"><div class="ob-fill-buy" style="width:100%;"></div></div><span class="ob-qty">60 titres</span></div>
+          <div class="ob-row"><span class="ob-price">80,05 €</span><div class="ob-bar-bg"><div class="ob-fill-buy" style="width:50%;"></div></div><span class="ob-qty">30 titres</span></div>
+          <div class="ob-row"><span class="ob-price">80,12 €</span><div class="ob-bar-bg"><div class="ob-fill-buy" style="width:17%;"></div></div><span class="ob-qty">10 titres</span></div>
+          <div class="ob-foot">100 achetés — prix moyen 80,04 €</div>
         </div>
         <div class="callout callout-warn">
-          <strong>À éviter</strong> si le carnet d'ordres est creux ou très volatil (et toujours interdit sur ETF) : le prix peut déraper.
+          <strong>À éviter</strong> si le carnet est creux ou volatil, et <strong>strictement interdit sur ETF</strong>.
         </div>
       </article>
 
       <!-- 3. Meilleure limite -->
-      <article class="card">
+      <article class="card" id="a-meilleure">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle buy">3</span> Meilleure limite</h3>
+          <h3 class="card-title"><span class="num-badge buy">3</span> Meilleure limite</h3>
           <span class="badge badge-petrol">Aucun prix à saisir</span>
         </div>
-        <p style="margin:0; font-size:14px;">Vous achetez tout de suite au <strong>meilleur prix vendeur</strong> du moment. S'il manque des titres à ce prix, le reste attend automatiquement à ce même niveau. Utile pour entrer vite sur un gros titre liquide.</p>
+        <p>Vous achetez tout de suite au <strong>meilleur prix vendeur</strong>. S'il manque des titres à ce niveau, le solde reste en attente à ce même prix.</p>
         <div class="orderbook">
-          <div class="ob-head">
-            <span>Carnet vendeurs (vous demandez 100 titres)</span>
-            <span>Statut</span>
-          </div>
+          <div class="ob-head"><span>Carnet vendeurs — 100 titres demandés</span><span>Statut</span></div>
           <div class="ob-row">
             <span class="ob-price">80,02 €</span>
-            <div class="ob-bar-bg" style="display:flex;">
-              <div class="ob-bar-fill buy" style="width:60%; border-radius:999px 0 0 999px;"></div>
-              <div class="ob-bar-fill wait" style="width:40%; border-radius:0 999px 999px 0;"></div>
-            </div>
+            <div class="ob-bar-bg"><div class="ob-fill-buy" style="width:60%;"></div><div class="ob-fill-wait" style="width:40%;"></div></div>
             <span class="ob-qty">60 pris / 40 att.</span>
           </div>
-          <div class="ob-foot">Résultat : 60 achetés à 80,02 €, les 40 restants attendent à 80,02 €</div>
+          <div class="ob-foot">60 achetés à 80,02 €, 40 en attente à 80,02 €</div>
         </div>
       </article>
 
       <!-- 4. Plage de déclenchement -->
-      <article class="card">
+      <article class="card" id="a-plage">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle buy">4</span> Plage de déclenchement</h3>
-          <span class="badge badge-buy">Cassure sécurisée</span>
+          <h3 class="card-title"><span class="num-badge buy">4</span> Plage de déclenchement</h3>
+          <span class="badge badge-buy">Cassure plafonnée</span>
         </div>
         <div class="ca-fields">
           <div class="ca-field-row">
@@ -1110,42 +1215,38 @@
             <span class="ca-field-val">81,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">L'ordre dort jusqu'à <strong>81,00 €</strong>, puis achète <strong>sans jamais dépasser 81,50 €</strong>. Attention : dans l'appli Crédit Agricole, le champ <em>Limite</em> apparaît <strong>avant</strong> le champ <em>Seuil</em>.</p>
+        <p>L'ordre dort jusqu'à <strong>81,00 €</strong>, puis achète <strong>sans jamais dépasser 81,50 €</strong>. Attention : dans l'appli CA, le champ <em>Limite</em> est affiché en premier.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 135" role="img" aria-label="Achat plage de déclenchement seuil 81 euros limite 81,50 euros">
-            <rect x="0" y="0" width="360" height="135" fill="#FAFBFD"/>
-            <!-- Zone plage -->
-            <rect x="14" y="28" width="332" height="28" fill="#E3F2F7"/>
-            <line x1="14" y1="28" x2="346" y2="28" stroke="#006E8C" stroke-width="2"/>
-            <line x1="14" y1="56" x2="346" y2="56" stroke="#006E8C" stroke-width="2" stroke-dasharray="6,4"/>
-            <line x1="14" y1="106" x2="346" y2="106" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <!-- Badge 80 € -->
-            <rect x="10" y="95" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <!-- Courbe -->
-            <polyline points="74,106 105,114 140,94 176,72 198,46" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="198,46 242,26 286,16 336,12" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="198" cy="46" r="6" fill="#006E8C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="208" y="49" font-size="11.5" font-weight="700" fill="#006E8C">Achat</text>
-            <!-- Labels -->
-            <text x="16" y="22" font-size="11" font-weight="600" fill="#006E8C">Votre limite (plafond)</text>
-            <text x="16" y="70" font-size="11" font-weight="600" fill="#006E8C">Votre seuil</text>
-            <rect x="284" y="17" width="64" height="21" rx="4" fill="#006E8C"/>
-            <text x="316" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,50 €</text>
-            <rect x="284" y="46" width="64" height="21" rx="4" fill="#006E8C"/>
-            <text x="316" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,00 €</text>
+          <svg viewBox="0 0 380 135" role="img" aria-label="Achat Plage de déclenchement seuil 81 euros limite 81,50 euros">
+            <rect x="0" y="0" width="380" height="135" fill="#FAFDFE" />
+            <rect x="14" y="28" width="352" height="28" fill="#E5F2F7" />
+            <line x1="14" y1="28" x2="366" y2="28" stroke="#00799E" stroke-width="2.2" />
+            <line x1="14" y1="56" x2="366" y2="56" stroke="#00799E" stroke-width="2.2" stroke-dasharray="6,4" />
+            <line x1="14" y1="106" x2="366" y2="106" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <rect x="10" y="95" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,106 110,114 148,92 184,70 208,44" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="208,44 256,24 306,15 356,12" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="208" cy="44" r="6" fill="#00799E" stroke="#FFFFFF" stroke-width="2" />
+            <text x="219" y="48" font-size="12" font-weight="700" fill="#00799E">Achat</text>
+            <text x="16" y="21" font-size="11.5" font-weight="700" fill="#00799E">1er : Limite (plafond)</text>
+            <text x="16" y="71" font-size="11.5" font-weight="700" fill="#00799E">2e : Seuil</text>
+            <rect x="300" y="17" width="66" height="21" rx="4" fill="#00799E" />
+            <text x="333" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,50 €</text>
+            <rect x="300" y="46" width="66" height="21" rx="4" fill="#00799E" />
+            <text x="333" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,00 €</text>
           </svg>
         </div>
         <div class="callout callout-warn">
-          <strong>Attention au gap :</strong> si TotalEnergies ouvre d'un coup à <strong>82,00 €</strong> (au-dessus de votre limite de 81,50 €), l'achat <strong>ne passe pas</strong>.
+          <strong>Avertissement gap :</strong> si TotalEnergies ouvre d'un coup à <strong>82,00 €</strong> (au-dessus de 81,50 €), l'achat <strong>ne passe pas</strong>.
         </div>
       </article>
 
       <!-- 5. Seuil de déclenchement -->
-      <article class="card">
+      <article class="card" id="a-seuil">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle buy">5</span> Seuil de déclenchement</h3>
-          <span class="badge badge-buy">Cassure de résistance</span>
+          <h3 class="card-title"><span class="num-badge buy">5</span> Seuil de déclenchement</h3>
+          <span class="badge badge-buy">Cassure au marché</span>
         </div>
         <div class="ca-fields">
           <div class="ca-field-row">
@@ -1153,43 +1254,40 @@
             <span class="ca-field-val">81,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">L'ordre dort tant que le cours est sous <strong>81,00 €</strong>, puis achète <strong>au marché</strong> sans prix maximum dès que 81,00 € est atteint. Sert à acheter sur cassure d'une résistance.</p>
+        <p>L'ordre dort sous <strong>81,00 €</strong>, puis achète <strong>au marché</strong> dès que 81,00 € est touché. En cas de hausse brutale, vous pouvez payer plus haut.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 125" role="img" aria-label="Achat seuil de déclenchement à 81 euros sur TTE">
-            <rect x="0" y="0" width="360" height="125" fill="#FAFBFD"/>
-            <line x1="14" y1="44" x2="346" y2="44" stroke="#006E8C" stroke-width="2" stroke-dasharray="6,4"/>
-            <line x1="14" y1="98" x2="346" y2="98" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <rect x="10" y="87" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <polyline points="74,98 112,106 150,82 184,64 208,44" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="208,44 252,32 296,24 338,14" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="208" cy="44" r="6" fill="#006E8C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="195" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#006E8C">Achat au marché</text>
-            <text x="16" y="60" font-size="11" font-weight="600" fill="#006E8C">Votre seuil</text>
-            <rect x="284" y="33" width="64" height="22" rx="4" fill="#006E8C"/>
-            <text x="316" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">81,00 €</text>
+          <svg viewBox="0 0 380 125" role="img" aria-label="Achat Seuil de déclenchement à 81 euros sur TTE">
+            <rect x="0" y="0" width="380" height="125" fill="#FAFDFE" />
+            <line x1="14" y1="44" x2="366" y2="44" stroke="#00799E" stroke-width="2.2" stroke-dasharray="6,4" />
+            <line x1="14" y1="98" x2="366" y2="98" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <rect x="10" y="87" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,98 116,106 156,82 192,62 218,44" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="218,44 266,30 314,22 356,14" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="218" cy="44" r="6" fill="#00799E" stroke="#FFFFFF" stroke-width="2" />
+            <text x="205" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#00799E">Achat au marché</text>
+            <text x="16" y="61" font-size="11.5" font-weight="700" fill="#00799E">Votre seuil</text>
+            <rect x="300" y="33" width="66" height="22" rx="4" fill="#00799E" />
+            <text x="333" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">81,00 €</text>
           </svg>
-        </div>
-        <div class="callout callout-warn">
-          <strong>Avertissement :</strong> en cas de hausse brutale, l'achat peut s'exécuter plus haut que 81,00 €.
         </div>
       </article>
     </section>
 
     <!-- ====================================================================
-         ONGLET 3 : VENDRE
+         3. ONGLET : VENDRE
          ==================================================================== -->
     <section id="panel-vendre" class="tab-panel" role="tabpanel" aria-labelledby="tab-vendre">
       <div class="section-intro">
         <h2>Écran « Vendre » — 3. Modalités</h2>
-        <p>Les 5 mêmes cases dans l'ordre exact de l'appli, avec la logique inversée (base TotalEnergies = <strong>80,00 €</strong>).</p>
+        <p>Les 5 mêmes cases dans l'ordre exact de l'appli, logique inversée pour TotalEnergies à <strong>80,00 €</strong>.</p>
       </div>
 
       <!-- 1. Cours limité -->
-      <article class="card">
+      <article class="card" id="v-limite">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle sell">1</span> Cours limité</h3>
-          <span class="badge badge-sell">Objectif R1 / R2</span>
+          <h3 class="card-title"><span class="num-badge sell">1</span> Cours limité</h3>
+          <span class="badge badge-sell">Objectif de gain</span>
         </div>
         <div class="ca-fields">
           <div class="ca-field-row">
@@ -1197,94 +1295,70 @@
             <span class="ca-field-val">82,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">Vous vendez à <strong>82,00 € ou plus cher</strong>, jamais moins. L'ordre attend que TotalEnergies monte jusqu'à votre objectif.</p>
+        <p>Vous vendez à <strong>82,00 € ou plus cher</strong>, jamais moins. L'ordre attend que TotalEnergies monte sur votre objectif.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 130" role="img" aria-label="Vente cours limité à 82 euros sur TTE à 80 euros">
-            <rect x="0" y="0" width="360" height="130" fill="#FAFBFD"/>
-            <line x1="14" y1="30" x2="346" y2="30" stroke="#C8461C" stroke-width="2"/>
-            <line x1="14" y1="98" x2="346" y2="98" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <rect x="10" y="87" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <polyline points="74,98 112,104 148,74 182,50 208,30" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="208,30 250,48 295,62 340,78" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="208" cy="30" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="208" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#C8461C">Vente exécutée</text>
-            <rect x="284" y="19" width="64" height="22" rx="4" fill="#C8461C"/>
-            <text x="316" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">82,00 €</text>
-            <text x="16" y="46" font-size="11" font-weight="600" fill="#C8461C">Votre limite</text>
+          <svg viewBox="0 0 380 130" role="img" aria-label="Vente Cours limité à 82 euros sur TTE à 80 euros">
+            <rect x="0" y="0" width="380" height="130" fill="#FAFDFE" />
+            <line x1="14" y1="30" x2="366" y2="30" stroke="#CC3D0C" stroke-width="2.2" />
+            <line x1="14" y1="98" x2="366" y2="98" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <rect x="10" y="87" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,98 116,104 156,74 190,50 218,30" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="218,30 264,48 310,64 356,80" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="218" cy="30" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2" />
+            <text x="218" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#CC3D0C">Vente exécutée</text>
+            <rect x="300" y="19" width="66" height="22" rx="4" fill="#CC3D0C" />
+            <text x="333" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">82,00 €</text>
+            <text x="16" y="46" font-size="11.5" font-weight="700" fill="#CC3D0C">Votre limite</text>
           </svg>
         </div>
         <div class="callout callout-warn">
-          <strong>Piège classique :</strong> une limite de vente saisie à <strong>79,50 €</strong> (sous le cours actuel de 80,00 €) vend <strong>aussitôt</strong> à 80,00 € !
+          <strong>Piège classique :</strong> une limite à <strong>79,50 €</strong> (sous 80,00 €) vend <strong>aussitôt</strong> au prix du marché !
         </div>
       </article>
 
       <!-- 2. Au marché -->
-      <article class="card">
+      <article class="card" id="v-marche">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle sell">2</span> Au marché</h3>
+          <h3 class="card-title"><span class="num-badge sell">2</span> Au marché</h3>
           <span class="badge badge-petrol">Urgence absolue</span>
         </div>
-        <p style="margin:0; font-size:14px;">Sortie immédiate, <strong>sans aucune protection de prix</strong>. Vous vendez aux acheteurs disponibles les uns après les autres.</p>
+        <p>Sortie immédiate, <strong>sans aucune protection de prix</strong>, en consommant les acheteurs disponibles.</p>
         <div class="orderbook">
-          <div class="ob-head">
-            <span>Carnet acheteurs (vous proposez 100 titres)</span>
-            <span>Vendu</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">79,98 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill sell" style="width:100%;"></div></div>
-            <span class="ob-qty">60 titres</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">79,95 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill sell" style="width:50%;"></div></div>
-            <span class="ob-qty">30 titres</span>
-          </div>
-          <div class="ob-row">
-            <span class="ob-price">79,88 €</span>
-            <div class="ob-bar-bg"><div class="ob-bar-fill sell" style="width:18%;"></div></div>
-            <span class="ob-qty">10 titres</span>
-          </div>
-          <div class="ob-foot">Résultat : 100 vendus — prix moyen 79,96 €</div>
+          <div class="ob-head"><span>Carnet acheteurs — 100 titres proposés</span><span>Vendu</span></div>
+          <div class="ob-row"><span class="ob-price">79,98 €</span><div class="ob-bar-bg"><div class="ob-fill-sell" style="width:100%;"></div></div><span class="ob-qty">60 titres</span></div>
+          <div class="ob-row"><span class="ob-price">79,95 €</span><div class="ob-bar-bg"><div class="ob-fill-sell" style="width:50%;"></div></div><span class="ob-qty">30 titres</span></div>
+          <div class="ob-row"><span class="ob-price">79,88 €</span><div class="ob-bar-bg"><div class="ob-fill-sell" style="width:17%;"></div></div><span class="ob-qty">10 titres</span></div>
+          <div class="ob-foot">100 vendus — prix moyen 79,96 €</div>
         </div>
       </article>
 
       <!-- 3. Meilleure limite -->
-      <article class="card">
+      <article class="card" id="v-meilleure">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle sell">3</span> Meilleure limite</h3>
+          <h3 class="card-title"><span class="num-badge sell">3</span> Meilleure limite</h3>
           <span class="badge badge-petrol">Sortie rapide propre</span>
         </div>
-        <p style="margin:0; font-size:14px;">Vous vendez tout de suite au <strong>meilleur prix acheteur</strong>. S'il ne prend pas toute votre quantité, le solde attend automatiquement à ce même prix.</p>
+        <p>Vous vendez tout de suite au <strong>meilleur prix acheteur</strong> ; le solde non servi attend à ce prix.</p>
         <div class="orderbook">
-          <div class="ob-head">
-            <span>Carnet acheteurs (vous proposez 100 titres)</span>
-            <span>Statut</span>
-          </div>
+          <div class="ob-head"><span>Carnet acheteurs — 100 titres proposés</span><span>Statut</span></div>
           <div class="ob-row">
             <span class="ob-price">79,98 €</span>
-            <div class="ob-bar-bg" style="display:flex;">
-              <div class="ob-bar-fill sell" style="width:60%; border-radius:999px 0 0 999px;"></div>
-              <div class="ob-bar-fill wait" style="width:40%; border-radius:0 999px 999px 0;"></div>
-            </div>
+            <div class="ob-bar-bg"><div class="ob-fill-sell" style="width:60%;"></div><div class="ob-fill-wait" style="width:40%;"></div></div>
             <span class="ob-qty">60 vendus / 40 att.</span>
           </div>
-          <div class="ob-foot">Résultat : 60 vendus à 79,98 €, les 40 restants attendent à 79,98 €</div>
+          <div class="ob-foot">60 vendus à 79,98 €, 40 en attente à 79,98 €</div>
         </div>
       </article>
 
       <!-- 4. Plage de déclenchement -->
-      <article class="card">
+      <article class="card" id="v-plage">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle sell">4</span> Plage de déclenchement</h3>
+          <h3 class="card-title"><span class="num-badge sell">4</span> Plage de déclenchement</h3>
           <span class="badge badge-sell">Stop avec plancher</span>
         </div>
         <div class="ca-fields">
-          <div class="ca-check-row">
-            <span class="ca-checkbox">✓</span>
-            <span>Case disponible : Activer l'option suiveur</span>
-          </div>
+          <div class="ca-check-row"><span class="ca-box">✓</span><span>Case disponible : Activer l'option suiveur</span></div>
           <div class="ca-field-row">
             <span class="ca-field-label">1er champ : Limite (plancher)</span>
             <span class="ca-field-val">78,50 €</span>
@@ -1294,106 +1368,96 @@
             <span class="ca-field-val">79,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">Stop-loss avec plancher : l'ordre dort jusqu'à <strong>79,00 €</strong>, puis vend sans jamais descendre sous <strong>78,50 €</strong>. Utile pour un titre moins liquide.</p>
+        <p>L'ordre dort jusqu'à <strong>79,00 €</strong>, puis vend sans jamais descendre sous <strong>78,50 €</strong>.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 135" role="img" aria-label="Vente plage de déclenchement seuil 79 euros limite 78,50 euros">
-            <rect x="0" y="0" width="360" height="135" fill="#FAFBFD"/>
-            <!-- Zone plage -->
-            <rect x="14" y="76" width="332" height="28" fill="#FDECE6"/>
-            <line x1="14" y1="26" x2="346" y2="26" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <line x1="14" y1="76" x2="346" y2="76" stroke="#C8461C" stroke-width="2" stroke-dasharray="6,4"/>
-            <line x1="14" y1="104" x2="346" y2="104" stroke="#C8461C" stroke-width="2"/>
-            <rect x="10" y="15" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <polyline points="74,26 110,18 148,46 180,68 198,86" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="198,86 244,106 290,116 336,124" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="198" cy="86" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="208" y="90" font-size="11.5" font-weight="700" fill="#C8461C">Vente</text>
-            <text x="16" y="70" font-size="11" font-weight="600" fill="#C8461C">Votre seuil</text>
-            <text x="16" y="119" font-size="11" font-weight="600" fill="#C8461C">Votre limite (plancher)</text>
-            <rect x="284" y="65" width="64" height="21" rx="4" fill="#C8461C"/>
-            <text x="316" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">79,00 €</text>
-            <rect x="284" y="93" width="64" height="21" rx="4" fill="#C8461C"/>
-            <text x="316" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">78,50 €</text>
+          <svg viewBox="0 0 380 135" role="img" aria-label="Vente Plage de déclenchement seuil 79 euros limite 78,50 euros">
+            <rect x="0" y="0" width="380" height="135" fill="#FAFDFE" />
+            <rect x="14" y="76" width="352" height="28" fill="#FDEDE6" />
+            <line x1="14" y1="26" x2="366" y2="26" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="14" y1="76" x2="366" y2="76" stroke="#CC3D0C" stroke-width="2.2" stroke-dasharray="6,4" />
+            <line x1="14" y1="104" x2="366" y2="104" stroke="#CC3D0C" stroke-width="2.2" />
+            <rect x="10" y="15" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,26 114,18 154,48 188,68 208,88" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="208,88 258,108 308,118 356,125" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="208" cy="88" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2" />
+            <text x="219" y="92" font-size="12" font-weight="700" fill="#CC3D0C">Vente</text>
+            <text x="16" y="70" font-size="11.5" font-weight="700" fill="#CC3D0C">2e : Seuil</text>
+            <text x="16" y="120" font-size="11.5" font-weight="700" fill="#CC3D0C">1er : Limite (plancher)</text>
+            <rect x="300" y="65" width="66" height="21" rx="4" fill="#CC3D0C" />
+            <text x="333" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">79,00 €</text>
+            <rect x="300" y="93" width="66" height="21" rx="4" fill="#CC3D0C" />
+            <text x="333" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">78,50 €</text>
           </svg>
         </div>
         <div class="callout callout-warn">
-          <strong>Attention au gap :</strong> si TotalEnergies ouvre d'un coup à <strong>78,00 €</strong> (sous votre limite de 78,50 €), l'ordre <strong>ne passe pas</strong> et vous gardez vos titres.
+          <strong>Piège gap :</strong> si TotalEnergies ouvre d'un coup à <strong>78,00 €</strong> (sous 78,50 €), l'ordre <strong>n'est pas exécuté</strong> et vous gardez vos titres.
         </div>
       </article>
 
       <!-- 5. Seuil de déclenchement -->
-      <article class="card">
+      <article class="card" id="v-seuil">
         <div class="card-header">
-          <h3 class="card-title"><span class="num-circle sell">5</span> Seuil de déclenchement</h3>
-          <span class="badge badge-sell">Vrai Stop-Loss (CAC 40)</span>
+          <h3 class="card-title"><span class="num-badge sell">5</span> Seuil de déclenchement</h3>
+          <span class="badge badge-sell">Vrai stop-loss liquide</span>
         </div>
         <div class="ca-fields">
-          <div class="ca-check-row">
-            <span class="ca-checkbox">✓</span>
-            <span>Case disponible : Activer l'option suiveur</span>
-          </div>
+          <div class="ca-check-row"><span class="ca-box">✓</span><span>Case disponible : Activer l'option suiveur</span></div>
           <div class="ca-field-row">
             <span class="ca-field-label">Seuil de déclenchement</span>
             <span class="ca-field-val">79,00 €</span>
           </div>
         </div>
-        <p style="margin:0; font-size:14px;">Le vrai stop-loss pour un titre très échangé (CAC 40) : l'ordre dort tant que le cours reste au-dessus de <strong>79,00 €</strong>, puis vend <strong>au marché</strong> dès que 79,00 € est touché.</p>
+        <p>Le vrai stop-loss sur titre très échangé (CAC 40) : l'ordre dort au-dessus de <strong>79,00 €</strong>, puis vend <strong>au marché</strong> dès que 79,00 € est touché.</p>
         <div class="svg-wrap">
-          <svg viewBox="0 0 360 125" role="img" aria-label="Vente seuil de déclenchement à 79 euros sur TTE">
-            <rect x="0" y="0" width="360" height="125" fill="#FAFBFD"/>
-            <line x1="14" y1="26" x2="346" y2="26" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>
-            <line x1="14" y1="84" x2="346" y2="84" stroke="#C8461C" stroke-width="2" stroke-dasharray="6,4"/>
-            <rect x="10" y="15" width="60" height="22" rx="4" fill="#F2B738"/>
-            <text x="40" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A33">80,00 €</text>
-            <polyline points="74,26 112,20 150,48 182,66 208,84" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>
-            <polyline points="208,84 252,96 296,104 338,114" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>
-            <circle cx="208" cy="84" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="195" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8461C">Vente au marché</text>
-            <text x="16" y="76" font-size="11" font-weight="600" fill="#C8461C">Votre seuil</text>
-            <rect x="284" y="73" width="64" height="22" rx="4" fill="#C8461C"/>
-            <text x="316" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">79,00 €</text>
+          <svg viewBox="0 0 380 125" role="img" aria-label="Vente Seuil de déclenchement à 79 euros sur TTE">
+            <rect x="0" y="0" width="380" height="125" fill="#FAFDFE" />
+            <line x1="14" y1="26" x2="366" y2="26" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="14" y1="84" x2="366" y2="84" stroke="#CC3D0C" stroke-width="2.2" stroke-dasharray="6,4" />
+            <rect x="10" y="15" width="62" height="22" rx="4" fill="#FFC633" />
+            <text x="41" y="30" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>
+            <polyline points="76,26 116,20 156,48 190,66 218,84" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round" />
+            <polyline points="218,84 266,96 314,106 356,115" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3" />
+            <circle cx="218" cy="84" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2" />
+            <text x="205" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#CC3D0C">Vente au marché</text>
+            <text x="16" y="76" font-size="11.5" font-weight="700" fill="#CC3D0C">Votre seuil</text>
+            <rect x="300" y="73" width="66" height="22" rx="4" fill="#CC3D0C" />
+            <text x="333" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">79,00 €</text>
           </svg>
         </div>
       </article>
     </section>
 
     <!-- ====================================================================
-         ONGLET 4 : OPTIONS AUTO
+         4. ONGLET : OPTIONS AUTO
          ==================================================================== -->
     <section id="panel-options" class="tab-panel" role="tabpanel" aria-labelledby="tab-options">
       <div class="section-intro">
         <h2>Options automatiques &amp; Simulateurs</h2>
-        <p>Deux outils avancés de l'appli Crédit Agricole à maîtriser avant de valider.</p>
+        <p>Maîtrisez l'Ordre tactique (±1 % min) et l'Option suiveur (Trailing stop) avant de valider.</p>
       </div>
 
-      <!-- Section A : Ordre tactique -->
+      <!-- Bloc Ordre tactique -->
       <article class="card">
         <div class="card-header">
-          <h3 class="card-title">A. Ordre tactique (Écran Acheter)</h3>
+          <h3 class="card-title">Ordre tactique (Écran Acheter)</h3>
           <span class="badge badge-buy">Jamais sur ETF</span>
         </div>
-        <p style="margin:0 0 10px; font-size:14px;">Situé tout en bas de l'écran <strong>Acheter</strong> (sous la période de validité). Il n'apparaît que sur un achat classique (ex. <em>Cours limité</em>) et est <strong>incompatible</strong> avec <em>Seuil</em> ou <em>Plage</em> à l'achat.</p>
+        <ul class="clean-list" style="margin-top:0;">
+          <li><strong>Emplacement :</strong> interrupteur tout en bas de l'écran <em>Acheter</em>, uniquement sur un achat classique (ex. <em>Cours limité</em>) — il disparaît si vous choisissez <em>Seuil</em> ou <em>Plage</em>.</li>
+          <li><strong>Souplesse OCO :</strong> vous pouvez cocher le gain, la perte (avec <em>Option suiveur</em> activable), ou les deux. Si vous cochez les deux, la première vente exécutée annule automatiquement l'autre.</li>
+          <li><strong>Règle des ±1 % :</strong> écart minimum obligatoire de 1 % de chaque côté du prix d'achat (saisie possible en <em>Variation %</em> ou en <em>€</em>).</li>
+          <li><strong>Durée automatique d'1 an :</strong> les ventes générées restent actives 1 an glissant — vérifiez-les avant tout détachement de dividende.</li>
+        </ul>
 
-        <div class="ca-fields">
-          <div class="ca-field-row">
-            <span class="ca-field-label">✓ Sécuriser le gain</span>
-            <span class="ca-field-val">Cours limité (% ou €)</span>
-          </div>
-          <div class="ca-field-row">
-            <span class="ca-field-label">✓ Limiter la perte</span>
-            <span class="ca-field-val">Seuil + Option suiveur (% ou €)</span>
-          </div>
-        </div>
-
-        <!-- Calculateur interactif ±1 % -->
+        <!-- Calculateur ±1 % -->
         <div class="tool-box">
-          <h4>Calculateur — Règle Crédit Agricole des ±1 %</h4>
+          <h4>Calculateur interactif — Règle Crédit Agricole des ±1 %</h4>
           <div class="input-group">
-            <label for="tactic-price">Votre prix d'achat (€)</label>
-            <input type="number" id="tactic-price" class="num-input" value="80.00" step="0.05" min="1" max="10000" inputmode="decimal" />
+            <label for="tactic-price">Votre prix d'achat (€ — virgule ou point acceptés)</label>
+            <input type="text" inputmode="decimal" id="tactic-price" class="price-input" value="80,00" autocomplete="off" />
           </div>
-          <div class="calc-grid">
+          <div class="stats-grid">
             <div class="stat-card buy">
               <div class="stat-label">Gain minimum autorisé (+1 %)</div>
               <div class="stat-val" id="tactic-gain">80,80 €</div>
@@ -1403,86 +1467,80 @@
               <div class="stat-val" id="tactic-loss">79,20 €</div>
             </div>
           </div>
-          <div class="callout callout-warn" style="margin-top:10px;">
-            <strong>Zone interdite (< 1 %) :</strong> tout prix saisi entre <strong id="tactic-zone-low">79,20 €</strong> et <strong id="tactic-zone-high">80,80 €</strong> déclenche le message <em>« Opération non autorisée »</em> au récapitulatif.
+          <div class="callout callout-warn" id="tactic-alert"></div>
+          <div class="svg-wrap" style="background:#FFFFFF;">
+            <svg id="tactic-svg" viewBox="0 0 380 140" role="img" aria-label="Zone refusée de moins de 1 pour cent autour du prix d'achat"></svg>
           </div>
         </div>
-
-        <ul class="clean-list">
-          <li><strong>Gain, perte, ou les deux :</strong> les deux cases sont indépendantes. Si vous cochez les deux, les ventes sont liées (<strong>OCO — « Ordre lié »</strong>) : la première exécutée annule automatiquement l'autre.</li>
-          <li><strong>Validité automatique d'1 an :</strong> les ordres de vente générés après l'achat restent actifs un an. Pensez à les vérifier avant chaque détachement de dividende.</li>
-        </ul>
       </article>
 
-      <!-- Section B : Option suiveur -->
+      <!-- Bloc Option suiveur -->
       <article class="card">
         <div class="card-header">
-          <h3 class="card-title">B. Option suiveur (Trailing Stop)</h3>
-          <span class="badge badge-sell">Vendre &amp; Acheter</span>
+          <h3 class="card-title">Option suiveur (Trailing stop)</h3>
+          <span class="badge badge-sell">2 emplacements dans l'appli</span>
         </div>
-        <p style="margin:0 0 8px; font-size:14px;">La case <strong>« Activer l'option suiveur »</strong> existe à <strong>deux endroits</strong> dans l'appli :</p>
-        <ul class="clean-list" style="margin-bottom:12px;">
+        <p style="font-size:14.5px;">La case <strong>« Activer l'option suiveur »</strong> existe à <strong>deux endroits</strong> :</p>
+        <ul class="clean-list">
           <li><strong>Écran Vendre :</strong> sous <em>Seuil de déclenchement</em> ou <em>Plage de déclenchement</em> (titres déjà en portefeuille).</li>
           <li><strong>Écran Acheter :</strong> dans l'<em>Ordre tactique</em>, à l'intérieur de la case <em>Limiter la perte</em>.</li>
         </ul>
 
-        <!-- Simulateur interactif Trailing Stop -->
+        <!-- Simulateur interactif Stop Suiveur -->
         <div class="tool-box">
-          <h4>Simulateur interactif de Stop Suiveur (Départ TTE : 80,00 €)</h4>
-
+          <h4>Simulateur interactif — Stop suiveur sur TTE (départ 80,00 €)</h4>
           <div class="input-group">
-            <label for="sim-peak">
-              <span>Plus haut atteint par TTE</span>
-              <strong id="sim-peak-label">82,50 €</strong>
-            </label>
+            <label for="sim-peak"><span>Plus haut atteint par TTE</span><strong id="sim-peak-out">82,50 €</strong></label>
             <input type="range" id="sim-peak" class="range-input" min="80.00" max="88.00" step="0.10" value="82.50" />
           </div>
-
           <div class="input-group">
-            <label for="sim-gap">
-              <span>Écart suiveur choisi</span>
-              <strong id="sim-gap-label">1,00 € (1,3 %)</strong>
-            </label>
+            <label for="sim-gap"><span>Écart suiveur</span><strong id="sim-gap-out">1,00 € (1,3 %)</strong></label>
             <input type="range" id="sim-gap" class="range-input" min="0.50" max="4.00" step="0.10" value="1.00" />
           </div>
 
           <div class="svg-wrap" style="background:#FFFFFF;">
-            <svg id="sim-svg" viewBox="0 0 360 155" role="img" aria-label="Simulation dynamique du stop suiveur sur TotalEnergies"></svg>
+            <svg id="sim-svg" viewBox="0 0 380 160" role="img" aria-label="Simulation dynamique du stop suiveur sur TotalEnergies"></svg>
           </div>
 
-          <div class="calc-grid cols-4">
+          <div class="stats-grid cols-4">
             <div class="stat-card">
               <div class="stat-label">Départ</div>
               <div class="stat-val">80,00 €</div>
             </div>
             <div class="stat-card">
               <div class="stat-label">Seuil initial</div>
-              <div class="stat-val" id="sim-init-stop">79,00 €</div>
+              <div class="stat-val" id="sim-init">79,00 €</div>
             </div>
             <div class="stat-card sell">
               <div class="stat-label">Seuil relevé</div>
-              <div class="stat-val" id="sim-new-stop">81,50 €</div>
+              <div class="stat-val" id="sim-new">81,50 €</div>
             </div>
-            <div class="stat-card ok">
-              <div class="stat-label">Gain verrouillé</div>
+            <div class="stat-card ok" id="sim-gain-card">
+              <div class="stat-label" id="sim-gain-lbl">Gain verrouillé</div>
               <div class="stat-val" id="sim-gain">+1,50 €</div>
             </div>
           </div>
         </div>
 
-        <div class="callout callout-info">
-          <strong>Repères d'écart :</strong> laissez <strong>2 à 3 %</strong> d'air sur une valeur calme (<em>TotalEnergies</em>) et <strong>4 à 5 %</strong> sur une valeur cyclique nerveuse (<em>STMicroelectronics</em>).
+        <div class="advice-grid">
+          <div class="advice-card">
+            <strong>Quel écart laisser ?</strong>
+            2 à 3 % sur une valeur calme (<em>TotalEnergies</em>), 4 à 5 % sur une cyclique nerveuse (<em>STMicroelectronics</em>).
+          </div>
+          <div class="advice-card">
+            <strong>Avant de valider</strong>
+            Fixez une date de fin <em>JJ/MM/AAAA</em> antérieure au prochain détachement de dividende.
+          </div>
+          <div class="advice-card">
+            <strong>Après validation</strong>
+            Vérifiez dans <em>Portefeuille &gt; Mes ordres</em> que la carte porte bien l'étiquette <strong>Ordre suiveur</strong>.
+          </div>
         </div>
-
-        <ul class="clean-list">
-          <li><strong>Réflexe avant validation :</strong> choisissez une date de fin antérieure au prochain détachement de dividende.</li>
-          <li><strong>Réflexe après validation :</strong> vérifiez dans <em>Portefeuille &gt; Mes ordres</em> que la carte porte bien l'étiquette <strong>« Ordre suiveur »</strong>.</li>
-        </ul>
       </article>
     </section>
 
     <!-- ====================================================================
-         ONGLET 5 : MÉMO
+         5. ONGLET : MÉMO
          ==================================================================== -->
     <section id="panel-memo" class="tab-panel" role="tabpanel" aria-labelledby="tab-memo">
       <div class="section-intro">
@@ -1490,57 +1548,68 @@
         <p>À garder sous les yeux juste avant de cliquer sur « Poursuivre ».</p>
       </div>
 
-      <!-- Bandeau ETF -->
-      <div class="callout callout-gold" style="margin-top:0; margin-bottom:14px;">
+      <div class="callout callout-dark" style="margin-top:0; margin-bottom:16px;">
         <strong>Sur un ETF, toujours Cours limité.</strong> Jamais de seuil, de suiveur, d'Ordre tactique ni d'ordre au marché.
       </div>
 
-      <!-- Acheter / Vendre -->
-      <div class="memo-grid cols-2" style="margin-bottom:14px;">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3 class="card-title" style="color:var(--buy);">Acheter (TTE = 80,00 €)</h3>
-          </div>
-          <div class="memo-grid">
-            <div class="memo-item">
-              <div class="memo-want">Acheter moins cher sur un repli</div>
-              <div class="memo-action"><span class="tag" style="color:var(--buy);">Cours limité</span> → Limite 78,00 €</div>
-            </div>
-            <div class="memo-item">
-              <div class="memo-want">Acheter sur cassure de résistance</div>
-              <div class="memo-action"><span class="tag" style="color:var(--buy);">Plage de déclenchement</span> → Limite 81,50 € / Seuil 81,00 €</div>
-            </div>
-            <div class="memo-item">
-              <div class="memo-want">Acheter et encadrer gain + perte</div>
-              <div class="memo-action"><span class="tag" style="color:var(--buy);">Cours limité + Ordre tactique</span> → Limite 80,00 €, Gain 81,60 €, Perte 78,80 €</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <h3 class="card-title" style="color:var(--sell);">Vendre (TTE = 80,00 €)</h3>
-          </div>
-          <div class="memo-grid">
-            <div class="memo-item">
-              <div class="memo-want">Vendre plus haut sur un objectif</div>
-              <div class="memo-action"><span class="tag" style="color:var(--sell);">Cours limité</span> → Limite 82,00 €</div>
-            </div>
-            <div class="memo-item">
-              <div class="memo-want">Protéger un gain sans vendre tout de suite</div>
-              <div class="memo-action"><span class="tag" style="color:var(--sell);">Seuil de déclenchement</span> → Seuil 79,00 €</div>
-            </div>
-            <div class="memo-item">
-              <div class="memo-want">Laisser courir une hausse en restant protégé</div>
-              <div class="memo-action"><span class="tag" style="color:var(--sell);">Seuil + Option suiveur</span> → Seuil de départ 79,00 €</div>
-            </div>
-          </div>
+      <!-- Tableau récapitulatif -->
+      <div class="card">
+        <h3 class="card-title">Tableau récapitulatif Achat / Vente</h3>
+        <div class="table-wrap">
+          <table class="memo-table">
+            <thead>
+              <tr>
+                <th>Sens</th>
+                <th>Je veux</th>
+                <th>Je coche</th>
+                <th>Je saisis (si TTE = 80,00 €)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-buy">
+                <td>Acheter</td>
+                <td>Acheter moins cher sur un repli</td>
+                <td><strong>Cours limité</strong></td>
+                <td>Limite 78,00 €</td>
+              </tr>
+              <tr class="row-buy">
+                <td>Acheter</td>
+                <td>Acheter sur cassure de résistance</td>
+                <td><strong>Plage de déclenchement</strong></td>
+                <td>1er : Limite 81,50 € · 2e : Seuil 81,00 €</td>
+              </tr>
+              <tr class="row-buy">
+                <td>Acheter</td>
+                <td>Acheter et encadrer gain + perte</td>
+                <td><strong>Cours limité + Ordre tactique</strong></td>
+                <td>Limite 80,00 €, Gain 81,60 €, Perte 78,80 €</td>
+              </tr>
+              <tr class="row-sell">
+                <td>Vendre</td>
+                <td>Vendre plus haut sur un objectif</td>
+                <td><strong>Cours limité</strong></td>
+                <td>Limite 82,00 €</td>
+              </tr>
+              <tr class="row-sell">
+                <td>Vendre</td>
+                <td>Protéger un gain sans vendre de suite</td>
+                <td><strong>Seuil de déclenchement</strong></td>
+                <td>Seuil 79,00 €</td>
+              </tr>
+              <tr class="row-sell">
+                <td>Vendre</td>
+                <td>Laisser courir une hausse protégée</td>
+                <td><strong>Seuil + Option suiveur</strong></td>
+                <td>Seuil de départ 79,00 €</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
       <!-- 4. Période de validité -->
       <div class="card">
-        <h3 class="card-title">4. Période de validité (les 4 choix CA)</h3>
+        <h3 class="card-title">4. Période de validité (les 4 choix de l'appli)</h3>
         <div class="validity-list">
           <div class="validity-row">
             <span class="validity-name">Jour</span>
@@ -1552,11 +1621,11 @@
           </div>
           <div class="validity-row">
             <span class="validity-name">Validité maximale</span>
-            <span><strong>Un an</strong>, la durée la plus longue (bouton prédéfini, rien d'autre à saisir).</span>
+            <span><strong>1 an glissant</strong>, la durée la plus longue (bouton prédéfini, rien d'autre à saisir).</span>
           </div>
           <div class="validity-row">
             <span class="validity-name">JJ/MM/AAAA</span>
-            <span>La date de votre choix, par exemple juste avant un détachement de dividende ou des résultats.</span>
+            <span>Date sur mesure de votre choix, par exemple la veille d'un détachement de dividende ou de résultats.</span>
           </div>
         </div>
       </div>
@@ -1565,27 +1634,39 @@
       <div class="card">
         <h3 class="card-title">Les 3 règles d'or avant de valider</h3>
         <div class="rules-list">
-          <div class="rule-card">
-            <div class="rule-num">1</div>
-            <div class="rule-text">
+          <div class="rule-item">
+            <span class="rule-num">1</span>
+            <div class="rule-body">
               <strong>Pour un stop-loss, toujours un seuil</strong>
-              <p>À la vente, un <em>Cours limité</em> à 79,50 € quand TotalEnergies cote 80,00 € signifie « vendre à 79,50 € ou plus » : la vente part tout de suite.</p>
+              <p>À la vente, un <em>Cours limité</em> sous le cours actuel veut dire « vendre à ce prix ou plus » : la vente part immédiatement.</p>
             </div>
           </div>
-          <div class="rule-card">
-            <div class="rule-num">2</div>
-            <div class="rule-text">
+          <div class="rule-item">
+            <span class="rule-num">2</span>
+            <div class="rule-body">
               <strong>En plage, la limite va plus loin que le seuil</strong>
-              <p>Au-dessus du seuil à l'achat (plafond), en dessous à la vente (plancher). Attention : à l'écran Crédit Agricole, le champ <em>Limite</em> vient toujours en premier.</p>
+              <p>Plafond au-dessus du seuil à l'achat, plancher en dessous à la vente — et le champ <em>Limite</em> vient toujours en premier à l'écran.</p>
             </div>
           </div>
-          <div class="rule-card">
-            <div class="rule-num">3</div>
-            <div class="rule-text">
-              <strong>Un seul ordre de vente par lot de titres</strong>
-              <p>Titres déjà engagés ? Annulez d'abord cette vente en séance avant de poser un seuil. Seule exception : l'<em>Ordre tactique</em>, dont les deux ventes sont liées.</p>
+          <div class="rule-item">
+            <span class="rule-num">3</span>
+            <div class="rule-body">
+              <strong>Un seul ordre de vente par lot de titres (hors Ordre tactique OCO)</strong>
+              <p>Titres déjà engagés ? Annulez d'abord cette vente en séance avant de poser un seuil. Seule exception : les deux ventes liées d'un <em>Ordre tactique</em>.</p>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Bloc final CTA -->
+      <div class="cta-box">
+        <div>
+          <h3>Passer à la pratique</h3>
+          <p>Entraînez-vous sans risque sur le simulateur interactif ou téléchargez le guide complet.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn-pill btn-sim" href="./simulateur.html">▶ Tester mes réflexes dans le Simulateur &amp; Coin Exam</a>
+          <a class="btn-pill btn-pdf" href="./guide-ordres-pea-ca.pdf" target="_blank" rel="noopener">⬇ PDF (8 pages)</a>
         </div>
       </div>
     </section>
@@ -1593,7 +1674,7 @@
   </main>
 
   <footer class="site-footer">
-    Guide personnel à but pédagogique, non édité par le Crédit Agricole ni par TotalEnergies. Écrans simplifiés, cours et carnets d'ordres fictifs, gains et pertes hors frais. Ce document n'est pas un conseil en investissement.
+    Guide personnel à but pédagogique, non édité par le Crédit Agricole ni par TotalEnergies. Cours, courbes et carnets d'ordres fictifs ; gains et pertes hors frais. Ce document n'est pas un conseil en investissement.
   </footer>
 
   <script>
@@ -1601,119 +1682,121 @@
       'use strict';
 
       /* ======================================================================
-         Utilitaire formatage français des prix
+         Utilitaires de formatage
          ====================================================================== */
-      function fmtEur(val) {
-        return val.toFixed(2).replace('.', ',') + ' €';
+      function fmtEur(v) {
+        return v.toFixed(2).replace('.', ',') + ' €';
       }
 
-      function fmtSignedEur(val) {
-        var sign = val > 0 ? '+' : (val < 0 ? '−' : '');
-        return sign + Math.abs(val).toFixed(2).replace('.', ',') + ' €';
+      function fmtSigned(v) {
+        var r = Math.round(v * 100) / 100;
+        var sign = r > 0 ? '+' : (r < 0 ? '−' : '');
+        return sign + Math.abs(r).toFixed(2).replace('.', ',') + ' €';
       }
 
       /* ======================================================================
-         1. Navigation par Onglets
+         1. Navigation par Onglets + Saut depuis l'échelle des prix
          ====================================================================== */
       var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
       var tabPanels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
 
-      function activateTab(tabName) {
+      function openTab(name, scrollTargetId) {
         tabBtns.forEach(function (btn) {
-          var isSelected = btn.getAttribute('data-tab') === tabName;
-          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === name ? 'true' : 'false');
         });
         tabPanels.forEach(function (panel) {
-          var isMatch = panel.id === 'panel-' + tabName;
-          panel.classList.toggle('active', isMatch);
+          panel.classList.toggle('active', panel.id === 'panel-' + name);
         });
+        if (scrollTargetId) {
+          var el = document.getElementById(scrollTargetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       tabBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          activateTab(btn.getAttribute('data-tab'));
+          openTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openTab(btn.getAttribute('data-jump-tab'), btn.getAttribute('data-jump-id'));
         });
       });
 
       /* ======================================================================
-         2. Assistant Interactif — Règle des 3 Tiroirs (Onglet 1)
+         2. Assistant Interactif — Règle des 3 tiroirs (Onglet 1)
          ====================================================================== */
       var currentAsset = 'action';
       var currentScenario = 'calme';
-
+      var q2Block = document.getElementById('wizard-q2');
+      var wizardResult = document.getElementById('wizard-result');
       var assetBtns = document.querySelectorAll('[data-asset]');
       var scenarioBtns = document.querySelectorAll('[data-scenario]');
-      var q2Block = document.getElementById('wizard-q2');
-      var resultContainer = document.getElementById('wizard-result');
 
-      var svgTiroir1 =
-        '<div class="svg-wrap">' +
-        '<svg viewBox="0 0 360 130" role="img" aria-label="Trajectoire Cours limité TTE 80 euros achat 78 euros vente 82 euros">' +
-        '<rect x="0" y="0" width="360" height="130" fill="#FAFBFD"/>' +
-        '<line x1="14" y1="24" x2="346" y2="24" stroke="#C8461C" stroke-width="1.8"/>' +
-        '<line x1="14" y1="65" x2="346" y2="65" stroke="#DCE3E8" stroke-width="1" stroke-dasharray="3,3"/>' +
-        '<line x1="14" y1="106" x2="346" y2="106" stroke="#006E8C" stroke-width="1.8"/>' +
-        '<rect x="10" y="54" width="58" height="21" rx="4" fill="#F2B738"/>' +
-        '<text x="39" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0F2A33">80,00 €</text>' +
-        '<polyline points="72,65 104,58 148,106 202,70 248,24 290,38 336,52" fill="none" stroke="#0F2A33" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<circle cx="148" cy="106" r="5.5" fill="#006E8C" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<circle cx="248" cy="24" r="5.5" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<text x="148" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#006E8C">Achat 78,00 €</text>' +
-        '<text x="248" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#C8461C">Vente 82,00 €</text>' +
-        '<rect x="286" y="13" width="60" height="20" rx="4" fill="#C8461C"/><text x="316" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">82,00 €</text>' +
-        '<rect x="286" y="96" width="60" height="20" rx="4" fill="#006E8C"/><text x="316" y="110" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">78,00 €</text>' +
+      var svgT1 =
+        '<div class="svg-wrap"><svg viewBox="0 0 380 130" role="img" aria-label="Cours limité TTE 80 euros, achat 78 euros, vente 82 euros">' +
+        '<rect x="0" y="0" width="380" height="130" fill="#FAFDFE"/>' +
+        '<line x1="14" y1="24" x2="366" y2="24" stroke="#CC3D0C" stroke-width="2"/>' +
+        '<line x1="14" y1="65" x2="366" y2="65" stroke="#D3DFE2" stroke-width="1" stroke-dasharray="3,3"/>' +
+        '<line x1="14" y1="106" x2="366" y2="106" stroke="#00799E" stroke-width="2"/>' +
+        '<rect x="10" y="54" width="60" height="22" rx="4" fill="#FFC633"/><text x="40" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#07303B">80,00 €</text>' +
+        '<polyline points="74,65 110,58 156,106 212,70 262,24 308,38 354,52" fill="none" stroke="#0B2A33" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<circle cx="156" cy="106" r="5.5" fill="#00799E" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<circle cx="262" cy="24" r="5.5" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<text x="156" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#00799E">Achat 78,00 €</text>' +
+        '<text x="262" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#CC3D0C">Vente 82,00 €</text>' +
+        '<rect x="302" y="13" width="64" height="21" rx="4" fill="#CC3D0C"/><text x="334" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">82,00 €</text>' +
+        '<rect x="302" y="95" width="64" height="21" rx="4" fill="#00799E"/><text x="334" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">78,00 €</text>' +
         '</svg></div>';
 
-      var svgTiroir2 =
-        '<div class="svg-wrap">' +
-        '<svg viewBox="0 0 360 135" role="img" aria-label="Trajectoire Stop suiveur TTE 80 euros pic 82,50 euros vente 81,50 euros">' +
-        '<rect x="0" y="0" width="360" height="135" fill="#FAFBFD"/>' +
-        '<polyline points="70,84 120,62 154,70 198,26 242,40 264,54 334,88" fill="none" stroke="#0F2A33" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<polyline points="70,112 120,90 154,90 198,54 264,54" fill="none" stroke="#C8461C" stroke-width="2.2" stroke-dasharray="6,3"/>' +
-        '<rect x="8" y="73" width="58" height="21" rx="4" fill="#F2B738"/><text x="37" y="87" text-anchor="middle" font-size="11" font-weight="800" fill="#0F2A33">80,00 €</text>' +
-        '<rect x="8" y="101" width="58" height="21" rx="4" fill="#C8461C"/><text x="37" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">79,00 €</text>' +
-        '<circle cx="198" cy="26" r="4.5" fill="#0F2A33"/>' +
-        '<text x="198" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A33">Pic : 82,50 €</text>' +
-        '<circle cx="264" cy="54" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<rect x="282" y="43" width="68" height="22" rx="4" fill="#C8461C"/><text x="316" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,50 €</text>' +
-        '<text x="200" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#5A6B73">Le seuil suit à 1,00 € et ne redescend jamais</text>' +
+      var svgT2 =
+        '<div class="svg-wrap"><svg viewBox="0 0 380 135" role="img" aria-label="Stop suiveur TTE départ 80 euros, seuil 79 euros, pic 82,50 euros, vente 81,50 euros">' +
+        '<rect x="0" y="0" width="380" height="135" fill="#FAFDFE"/>' +
+        '<polyline points="74,84 126,62 162,70 210,26 254,40 278,54 352,88" fill="none" stroke="#0B2A33" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<polyline points="74,112 126,90 162,90 210,54 278,54" fill="none" stroke="#CC3D0C" stroke-width="2.2" stroke-dasharray="6,3"/>' +
+        '<rect x="10" y="73" width="60" height="21" rx="4" fill="#FFC633"/><text x="40" y="87" text-anchor="middle" font-size="11" font-weight="800" fill="#07303B">80,00 €</text>' +
+        '<rect x="10" y="101" width="60" height="21" rx="4" fill="#CC3D0C"/><text x="40" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">79,00 €</text>' +
+        '<circle cx="210" cy="26" r="4.5" fill="#0B2A33"/><text x="210" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2A33">Pic : 82,50 €</text>' +
+        '<circle cx="278" cy="54" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<rect x="298" y="43" width="68" height="22" rx="4" fill="#CC3D0C"/><text x="332" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,50 €</text>' +
+        '<text x="206" y="124" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4C646C">Le seuil suit la hausse et ne redescend jamais</text>' +
         '</svg></div>';
 
-      var svgTiroir3 =
-        '<div class="svg-wrap">' +
-        '<svg viewBox="0 0 360 130" role="img" aria-label="Trajectoire Ordre tactique TTE 80 euros gain 81,60 euros perte 78,80 euros">' +
-        '<rect x="0" y="0" width="360" height="130" fill="#FAFBFD"/>' +
-        '<line x1="88" y1="24" x2="346" y2="24" stroke="#006E8C" stroke-width="2"/>' +
-        '<line x1="88" y1="106" x2="346" y2="106" stroke="#C8461C" stroke-width="2" stroke-dasharray="6,4"/>' +
-        '<rect x="8" y="54" width="76" height="22" rx="4" fill="#006E8C"/><text x="46" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">Achat 80 €</text>' +
-        '<polyline points="88,65 145,48 212,24" fill="none" stroke="#0F2A33" stroke-width="2.4"/>' +
-        '<polyline points="88,65 145,84 196,106" fill="none" stroke="#0F2A33" stroke-width="2.2" stroke-dasharray="4,3"/>' +
-        '<circle cx="212" cy="24" r="5.5" fill="#006E8C" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<circle cx="196" cy="106" r="5.5" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>' +
-        '<rect x="284" y="13" width="64" height="21" rx="4" fill="#006E8C"/><text x="316" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,60 €</text>' +
-        '<rect x="284" y="95" width="64" height="21" rx="4" fill="#C8461C"/><text x="316" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">78,80 €</text>' +
-        '<text x="230" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A33">La 1re vente</text>' +
-        '<text x="230" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A33">annule l’autre</text>' +
+      var svgT3 =
+        '<div class="svg-wrap"><svg viewBox="0 0 380 130" role="img" aria-label="Ordre tactique OCO achat 80 euros, gain 81,60 euros, perte 78,80 euros">' +
+        '<rect x="0" y="0" width="380" height="130" fill="#FAFDFE"/>' +
+        '<line x1="92" y1="24" x2="366" y2="24" stroke="#00799E" stroke-width="2"/>' +
+        '<line x1="92" y1="106" x2="366" y2="106" stroke="#CC3D0C" stroke-width="2" stroke-dasharray="6,4"/>' +
+        '<rect x="10" y="54" width="78" height="22" rx="4" fill="#00799E"/><text x="49" y="69" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Achat 80 €</text>' +
+        '<polyline points="92,65 154,48 224,24" fill="none" stroke="#0B2A33" stroke-width="2.5"/>' +
+        '<polyline points="92,65 154,84 206,106" fill="none" stroke="#0B2A33" stroke-width="2.2" stroke-dasharray="4,3"/>' +
+        '<circle cx="224" cy="24" r="5.5" fill="#00799E" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<circle cx="206" cy="106" r="5.5" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2"/>' +
+        '<rect x="300" y="13" width="66" height="21" rx="4" fill="#00799E"/><text x="333" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">81,60 €</text>' +
+        '<rect x="300" y="95" width="66" height="21" rx="4" fill="#CC3D0C"/><text x="333" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">78,80 €</text>' +
+        '<text x="234" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#07303B">La première vente</text>' +
+        '<text x="234" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#07303B">annule l’autre (OCO)</text>' +
         '</svg></div>';
 
       function renderWizard() {
         var html = '';
-
         if (currentAsset === 'etf') {
           q2Block.style.display = 'none';
           html =
             '<div class="result-box">' +
-              '<div class="result-header">' +
-                '<h3>Tiroir 1 — Cours limité uniquement</h3>' +
-                '<span class="badge badge-gold">~90 % des ordres</span>' +
-              '</div>' +
+              '<div class="result-head"><h3>Tiroir 1 — Cours limité uniquement</h3><span class="badge badge-gold">~90 % des ordres</span></div>' +
               '<div class="result-body">' +
-                '<p style="margin:0; font-size:14px;"><strong>ETF (WPEA, ESE, PUST, ETZ, PTPXE) :</strong> ce réglage et rien d’autre. Fixez simplement votre prix limite à l’achat comme à la vente.</p>' +
-                svgTiroir1 +
-                '<ul class="pill-list">' +
-                  '<li class="ok"><strong>Autorisé :</strong> uniquement <strong>Cours limité</strong> (toute option avancée décochée).</li>' +
-                  '<li class="no"><strong>Strictement interdit :</strong> Seuil de déclenchement, Option suiveur, Ordre tactique et Au marché.</li>' +
+                '<p><strong>ETF (WPEA, ESE, PUST, ETZ, PTPXE) :</strong> fixez simplement votre prix limite à l’achat comme à la vente.</p>' +
+                svgT1 +
+                '<ul class="rule-pills">' +
+                  '<li class="ok"><strong>Autorisé :</strong> Cours limité simple uniquement (toute option avancée décochée).</li>' +
+                  '<li class="no"><strong>Interdit :</strong> Seuil, Option suiveur, Ordre tactique, Au marché.</li>' +
                 '</ul>' +
               '</div>' +
             '</div>';
@@ -1722,55 +1805,45 @@
           if (currentScenario === 'calme') {
             html =
               '<div class="result-box">' +
-                '<div class="result-header">' +
-                  '<h3>Tiroir 1 — Cours limité</h3>' +
-                  '<span class="badge badge-gold">~90 % des ordres</span>' +
-                '</div>' +
+                '<div class="result-head"><h3>Tiroir 1 — Cours limité</h3><span class="badge badge-gold">~90 % des ordres</span></div>' +
                 '<div class="result-body">' +
-                  '<p style="margin:0; font-size:14px;">Acheter plus bas (ex. <strong>78,00 €</strong>) ou vendre plus haut (ex. <strong>82,00 €</strong>) sans rester devant l’écran.</p>' +
-                  svgTiroir1 +
-                  '<ul class="pill-list">' +
-                    '<li class="ok"><strong>Pour :</strong> tous les ETF, achats réguliers, actions de fond (TotalEnergies, Danone, Air Liquide), lignes à alléger sous PRU (Stellantis, PAEEM).</li>' +
-                    '<li class="no"><strong>Jamais :</strong> une limite de vente sous le cours actuel pour imiter un stop-loss (la vente part aussitôt).</li>' +
+                  '<p>Acheter sur repli (78,00 €) ou vendre sur objectif (82,00 €) sans rester devant l’écran.</p>' +
+                  svgT1 +
+                  '<ul class="rule-pills">' +
+                    '<li class="ok"><strong>Pour :</strong> tous les ETF, achats réguliers, actions de fond (TotalEnergies, Danone, Air Liquide), purges sous PRU (Stellantis, PAEEM).</li>' +
+                    '<li class="no"><strong>Jamais :</strong> une limite de vente sous le cours actuel pour imiter un stop-loss (vente immédiate).</li>' +
                   '</ul>' +
                 '</div>' +
               '</div>';
           } else if (currentScenario === 'hausse') {
             html =
-              '<div class="result-box" style="border-color: var(--sell);">' +
-                '<div class="result-header tiroir-2">' +
-                  '<h3>Tiroir 2 — Seuil + Option suiveur</h3>' +
-                  '<span class="badge badge-gold">5 à 10 % des ordres</span>' +
-                '</div>' +
+              '<div class="result-box tiroir-2">' +
+                '<div class="result-head"><h3>Tiroir 2 — Seuil de déclenchement + Option suiveur</h3><span class="badge badge-gold">5 à 10 % · Écran Vendre</span></div>' +
                 '<div class="result-body">' +
-                  '<p style="margin:0; font-size:14px;"><strong>Écran Vendre → Seuil de déclenchement + Option suiveur.</strong> Exemple : TTE à 80,00 €, seuil à 79,00 € ; le titre monte à 82,50 €, puis recule et vend automatiquement à <strong>81,50 €</strong>.</p>' +
-                  svgTiroir2 +
-                  '<ul class="pill-list">' +
-                    '<li class="ok"><strong>Pour :</strong> grandes actions liquides en nette plus-value ou surchauffe (TotalEnergies, STMicroelectronics, BNP Paribas, Airbus).</li>' +
-                    '<li class="no"><strong>Jamais :</strong> les ETF, les lignes en perte (Stellantis, PAEEM, Danone) et les micro-lignes d’un seul titre (Orange, Crédit Agricole, Carrefour).</li>' +
+                  '<p>Départ 80,00 €, seuil 79,00 € : TTE monte à 82,50 € puis se retourne et vend automatiquement à <strong>81,50 €</strong>.</p>' +
+                  svgT2 +
+                  '<ul class="rule-pills">' +
+                    '<li class="ok"><strong>Pour :</strong> grandes actions liquides en nette plus-value (TotalEnergies, STMicroelectronics, BNP Paribas, Airbus).</li>' +
+                    '<li class="no"><strong>Jamais :</strong> les ETF, les lignes en perte et les micro-lignes d’un seul titre.</li>' +
                   '</ul>' +
                 '</div>' +
               '</div>';
           } else {
             html =
-              '<div class="result-box" style="border-color: var(--buy);">' +
-                '<div class="result-header tiroir-3">' +
-                  '<h3>Tiroir 3 — Cours limité + Ordre tactique</h3>' +
-                  '<span class="badge badge-gold">Moins de 5 %</span>' +
-                '</div>' +
+              '<div class="result-box tiroir-3">' +
+                '<div class="result-head"><h3>Tiroir 3 — Cours limité + Ordre tactique</h3><span class="badge badge-gold">&lt; 5 % · Écran Acheter</span></div>' +
                 '<div class="result-body">' +
-                  '<p style="margin:0; font-size:14px;"><strong>Écran Acheter → Cours limité (80,00 €) + Ordre tactique.</strong> Gain +2 % à <strong>81,60 €</strong>, Perte −1,5 % à <strong>78,80 €</strong> : la première vente exécutée annule l’autre.</p>' +
-                  svgTiroir3 +
-                  '<ul class="pill-list">' +
-                    '<li class="ok"><strong>Pour :</strong> coup ponctuel court terme sur grande action très échangée (TotalEnergies, STMicroelectronics).</li>' +
-                    '<li class="no"><strong>Jamais :</strong> les ETF, les achats de fond, les titres peu échangés ou proches d’un détachement de dividende.</li>' +
+                  '<p>Achat à 80,00 € avec deux ventes liées OCO : gain à <strong>81,60 € (+2 %)</strong>, perte à <strong>78,80 € (−1,5 %)</strong>.</p>' +
+                  svgT3 +
+                  '<ul class="rule-pills">' +
+                    '<li class="ok"><strong>Pour :</strong> coup ponctuel sur grande action liquide (TotalEnergies, STMicroelectronics).</li>' +
+                    '<li class="no"><strong>Jamais :</strong> les ETF, achats de fond, titres peu échangés ou proches d’un dividende.</li>' +
                   '</ul>' +
                 '</div>' +
               '</div>';
           }
         }
-
-        resultContainer.innerHTML = html;
+        wizardResult.innerHTML = html;
       }
 
       assetBtns.forEach(function (btn) {
@@ -1792,107 +1865,105 @@
       renderWizard();
 
       /* ======================================================================
-         3. Calculateur Règle des ±1 % (Onglet 4)
+         3. Calculateur interactif ±1 % (Onglet 4)
          ====================================================================== */
       var tacticInput = document.getElementById('tactic-price');
       var tacticGainEl = document.getElementById('tactic-gain');
       var tacticLossEl = document.getElementById('tactic-loss');
-      var tacticZoneLowEl = document.getElementById('tactic-zone-low');
-      var tacticZoneHighEl = document.getElementById('tactic-zone-high');
+      var tacticAlertEl = document.getElementById('tactic-alert');
+      var tacticSvg = document.getElementById('tactic-svg');
 
-      function updateTacticCalc() {
-        var raw = parseFloat(tacticInput.value);
-        if (isNaN(raw) || raw <= 0) {
-          tacticGainEl.textContent = '—';
-          tacticLossEl.textContent = '—';
-          tacticZoneLowEl.textContent = '—';
-          tacticZoneHighEl.textContent = '—';
-          return;
-        }
-        var minGain = Math.ceil(raw * 1.01 * 100) / 100;
-        var maxLoss = Math.floor(raw * 0.99 * 100) / 100;
-        tacticGainEl.textContent = fmtEur(minGain);
-        tacticLossEl.textContent = fmtEur(maxLoss);
-        tacticZoneLowEl.textContent = fmtEur(maxLoss);
-        tacticZoneHighEl.textContent = fmtEur(minGain);
+      function updateTactic() {
+        var raw = parseFloat(tacticInput.value.replace(',', '.').replace(/[^\d.]/g, ''));
+        var valid = !isNaN(raw) && raw > 0 && raw <= 100000;
+        var p = valid ? Math.round(raw * 100) / 100 : 80.00;
+        var centimes = Math.round(p * 100);
+        var gainMin = Math.ceil(centimes * 101 / 100) / 100;
+        var lossMax = Math.floor(centimes * 99 / 100) / 100;
+
+        tacticGainEl.textContent = valid ? fmtEur(gainMin) : '—';
+        tacticLossEl.textContent = valid ? fmtEur(lossMax) : '—';
+        tacticAlertEl.innerHTML = valid
+          ? '<strong>Opération non autorisée :</strong> tout cours saisi entre <strong>' + fmtEur(lossMax) + '</strong> et <strong>' + fmtEur(gainMin) + '</strong> (moins de 1 % d’écart) sera refusé au récapitulatif Crédit Agricole.'
+          : 'Saisissez un prix d’achat valide, par exemple <strong>80,00</strong>.';
+
+        tacticSvg.innerHTML =
+          '<rect x="0" y="0" width="380" height="140" fill="#FFFFFF"/>' +
+          '<rect x="14" y="42" width="352" height="56" fill="#DCE6EA"/>' +
+          '<line x1="14" y1="42" x2="366" y2="42" stroke="#00799E" stroke-width="2.2"/>' +
+          '<line x1="14" y1="98" x2="366" y2="98" stroke="#CC3D0C" stroke-width="2.2" stroke-dasharray="6,4"/>' +
+          '<rect x="10" y="59" width="76" height="22" rx="4" fill="#07303B"/>' +
+          '<text x="48" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFC633">' + fmtEur(p) + '</text>' +
+          '<text x="230" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2A33">Zone refusée (&lt; 1 %)</text>' +
+          '<text x="18" y="28" font-size="12" font-weight="700" fill="#00799E">Gain accepté : ' + fmtEur(gainMin) + ' ou plus</text>' +
+          '<text x="18" y="122" font-size="12" font-weight="700" fill="#CC3D0C">Perte acceptée : ' + fmtEur(lossMax) + ' ou moins</text>';
       }
 
-      tacticInput.addEventListener('input', updateTacticCalc);
-      updateTacticCalc();
+      tacticInput.addEventListener('input', updateTactic);
+      updateTactic();
 
       /* ======================================================================
-         4. Simulateur Interactif de Stop Suiveur (Onglet 4)
+         4. Simulateur interactif Stop Suiveur (Onglet 4)
          ====================================================================== */
-      var peakSlider = document.getElementById('sim-peak');
-      var gapSlider = document.getElementById('sim-gap');
-      var peakLabel = document.getElementById('sim-peak-label');
-      var gapLabel = document.getElementById('sim-gap-label');
-      var initStopEl = document.getElementById('sim-init-stop');
-      var newStopEl = document.getElementById('sim-new-stop');
-      var gainEl = document.getElementById('sim-gain');
+      var peakEl = document.getElementById('sim-peak');
+      var gapEl = document.getElementById('sim-gap');
+      var peakOut = document.getElementById('sim-peak-out');
+      var gapOut = document.getElementById('sim-gap-out');
+      var simInit = document.getElementById('sim-init');
+      var simNew = document.getElementById('sim-new');
+      var simGain = document.getElementById('sim-gain');
+      var simGainLbl = document.getElementById('sim-gain-lbl');
+      var simGainCard = document.getElementById('sim-gain-card');
       var simSvg = document.getElementById('sim-svg');
 
-      function updateTrailingSim() {
+      function updateSim() {
         var start = 80.00;
-        var peak = parseFloat(peakSlider.value);
-        var gap = parseFloat(gapSlider.value);
+        var peak = parseFloat(peakEl.value);
+        var gap = parseFloat(gapEl.value);
         var initStop = start - gap;
         var newStop = peak - gap;
-        var lockedGain = newStop - start;
-        var gapPct = ((gap / start) * 100).toFixed(1).replace('.', ',');
+        var diff = Math.round((newStop - start) * 100) / 100;
+        var pct = ((gap / start) * 100).toFixed(1).replace('.', ',');
 
-        peakLabel.textContent = fmtEur(peak);
-        gapLabel.textContent = fmtEur(gap) + ' (' + gapPct + ' %)';
-        initStopEl.textContent = fmtEur(initStop);
-        newStopEl.textContent = fmtEur(newStop);
-        gainEl.textContent = fmtSignedEur(lockedGain);
-        gainEl.parentElement.className = 'stat-card ' + (lockedGain >= 0 ? 'ok' : 'sell');
+        peakOut.textContent = fmtEur(peak);
+        gapOut.textContent = fmtEur(gap) + ' (' + pct + ' %)';
+        simInit.textContent = fmtEur(initStop);
+        simNew.textContent = fmtEur(newStop);
+        simGain.textContent = fmtSigned(diff);
+        simGainLbl.textContent = diff >= 0 ? 'Gain verrouillé' : 'Perte limitée';
+        simGainCard.className = 'stat-card ' + (diff >= 0 ? 'ok' : 'sell');
 
-        // Échelle Y dynamique pour le SVG
-        var minYVal = Math.min(initStop, newStop) - 0.8;
-        var maxYVal = peak + 1.0;
-        function yPos(price) {
-          var ratio = (price - minYVal) / (maxYVal - minYVal);
-          return Math.round(135 - ratio * 112);
+        var minY = Math.min(initStop, newStop) - 0.8;
+        var maxY = peak + 1.0;
+        function yOf(v) {
+          return Math.round(140 - ((v - minY) / (maxY - minY)) * 116);
         }
 
-        var yStart = yPos(start);
-        var yMid = yPos(start + (peak - start) * 0.45);
-        var yPeak = yPos(peak);
-        var yInitStop = yPos(initStop);
-        var yMidStop = yPos(start + (peak - start) * 0.45 - gap);
-        var yNewStop = yPos(newStop);
-        var yEnd = yPos(newStop - 0.7);
+        var y0 = yOf(start);
+        var yMid = yOf(start + (peak - start) * 0.45);
+        var yPeak = yOf(peak);
+        var yS0 = yOf(initStop);
+        var ySMid = yOf(start + (peak - start) * 0.45 - gap);
+        var ySNew = yOf(newStop);
+        var yEnd = yOf(newStop - 0.7);
 
         simSvg.innerHTML =
-          '<rect x="0" y="0" width="360" height="155" fill="#FFFFFF"/>' +
-          '<line x1="12" y1="' + yStart + '" x2="348" y2="' + yStart + '" stroke="#E5ECF0" stroke-width="1" stroke-dasharray="3,3"/>' +
-          // Zone remplie entre cours et seuil
-          '<polygon points="72,' + yStart + ' 132,' + yMid + ' 195,' + yPeak + ' 262,' + yNewStop + ' 195,' + yNewStop + ' 132,' + yMidStop + ' 72,' + yInitStop + '" fill="#FDF2EE" opacity="0.9"/>' +
-          // Courbe du cours
-          '<polyline points="72,' + yStart + ' 132,' + yMid + ' 195,' + yPeak + ' 262,' + yNewStop + '" fill="none" stroke="#0F2A33" stroke-width="2.5" stroke-linejoin="round"/>' +
-          '<polyline points="262,' + yNewStop + ' 336,' + yEnd + '" fill="none" stroke="#9FB0B8" stroke-width="2" stroke-dasharray="4,3"/>' +
-          // Courbe du seuil suiveur
-          '<polyline points="72,' + yInitStop + ' 132,' + yMidStop + ' 195,' + yNewStop + ' 262,' + yNewStop + '" fill="none" stroke="#C8461C" stroke-width="2.2" stroke-dasharray="6,3"/>' +
-          // Ligne écart au pic
-          '<line x1="195" y1="' + (yPeak + 4) + '" x2="195" y2="' + (yNewStop - 4) + '" stroke="#5A6B73" stroke-width="1.2"/>' +
-          // Badges gauche
-          '<rect x="8" y="' + (yStart - 11) + '" width="58" height="20" rx="4" fill="#F2B738"/>' +
-          '<text x="37" y="' + (yStart + 3) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F2A33">80,00 €</text>' +
-          '<rect x="8" y="' + Math.min(132, yInitStop - 10) + '" width="58" height="20" rx="4" fill="#C8461C"/>' +
-          '<text x="37" y="' + (Math.min(132, yInitStop - 10) + 14) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">' + fmtEur(initStop) + '</text>' +
-          // Point pic
-          '<circle cx="195" cy="' + yPeak + '" r="4.5" fill="#0F2A33"/>' +
-          '<text x="195" y="' + Math.max(14, yPeak - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0F2A33">Pic : ' + fmtEur(peak) + '</text>' +
-          // Point vente
-          '<circle cx="262" cy="' + yNewStop + '" r="6" fill="#C8461C" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<rect x="278" y="' + Math.max(10, Math.min(130, yNewStop - 11)) + '" width="72" height="22" rx="4" fill="#C8461C"/>' +
-          '<text x="314" y="' + (Math.max(10, Math.min(130, yNewStop - 11)) + 15) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">' + fmtEur(newStop) + '</text>';
+          '<rect x="0" y="0" width="380" height="160" fill="#FFFFFF"/>' +
+          '<line x1="12" y1="' + y0 + '" x2="368" y2="' + y0 + '" stroke="#E3ECEF" stroke-width="1" stroke-dasharray="3,3"/>' +
+          '<polygon points="74,' + y0 + ' 140,' + yMid + ' 206,' + yPeak + ' 276,' + ySNew + ' 206,' + ySNew + ' 140,' + ySMid + ' 74,' + yS0 + '" fill="#FDEDE6" opacity="0.9"/>' +
+          '<polyline points="74,' + y0 + ' 140,' + yMid + ' 206,' + yPeak + ' 276,' + ySNew + '" fill="none" stroke="#0B2A33" stroke-width="2.6" stroke-linejoin="round"/>' +
+          '<polyline points="276,' + ySNew + ' 352,' + yEnd + '" fill="none" stroke="#96AAB0" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<polyline points="74,' + yS0 + ' 140,' + ySMid + ' 206,' + ySNew + ' 276,' + ySNew + '" fill="none" stroke="#CC3D0C" stroke-width="2.3" stroke-dasharray="6,3"/>' +
+          '<rect x="8" y="' + (y0 - 11) + '" width="60" height="21" rx="4" fill="#FFC633"/><text x="38" y="' + (y0 + 3) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#07303B">80,00 €</text>' +
+          '<rect x="8" y="' + Math.min(136, yS0 - 10) + '" width="60" height="21" rx="4" fill="#CC3D0C"/><text x="38" y="' + (Math.min(136, yS0 - 10) + 14) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">' + fmtEur(initStop) + '</text>' +
+          '<circle cx="206" cy="' + yPeak + '" r="4.5" fill="#0B2A33"/><text x="206" y="' + Math.max(14, yPeak - 8) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0B2A33">Pic : ' + fmtEur(peak) + '</text>' +
+          '<circle cx="276" cy="' + ySNew + '" r="6" fill="#CC3D0C" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<rect x="294" y="' + Math.max(10, Math.min(134, ySNew - 11)) + '" width="74" height="22" rx="4" fill="#CC3D0C"/><text x="331" y="' + (Math.max(10, Math.min(134, ySNew - 11)) + 15) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">' + fmtEur(newStop) + '</text>';
       }
 
-      peakSlider.addEventListener('input', updateTrailingSim);
-      gapSlider.addEventListener('input', updateTrailingSim);
-      updateTrailingSim();
+      peakEl.addEventListener('input', updateSim);
+      gapEl.addEventListener('input', updateSim);
+      updateSim();
     })();
   </script>
 </body>
