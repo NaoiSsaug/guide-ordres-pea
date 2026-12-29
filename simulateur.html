@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur PEA — Crédit Agricole (Invest Store Intégral)</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & DESIGN TOKENS (PALETTE CRÉDIT AGRICOLE)
+       ========================================================================== */
+    :root {
+      --ca-green: #007D69;
+      --ca-green-dark: #005A4B;
+      --ca-green-hover: #006B59;
+      --ca-mint: #EBF5F3;
+      --ca-mint-border: #C5E2DC;
+      --bg: #F4F7F6;
+      --card: #FFFFFF;
+      --border: #DCE4E2;
+      --text: #1A2B28;
+      --muted: #556B67;
+      --err-text: #C62828;
+      --err-bg: #FDECEA;
+      --err-border: #F5C2C0;
+      --warn-text: #B45309;
+      --warn-accent: #D97706;
+      --warn-bg: #FEF3C7;
+      --warn-border: #FDE68A;
+      --ok-text: #065F46;
+      --ok-bg: #ECFDF5;
+      --ok-border: #A7F3D0;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(0, 90, 75, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION PRINCIPALE
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ca-green-dark);
+      color: #FFFFFF;
+      box-shadow: 0 2px 12px rgba(0, 50, 42, 0.2);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      color: #D6EFEA;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .mode-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    @media (min-width: 760px) {
+      .mode-switcher {
+        width: auto;
+      }
+    }
+
+    .mode-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #D6EFEA;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #FFFFFF;
+      color: var(--ca-green-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ==========================================================================
+       3. BARRE DE PROGRESSION / ATELIERS
+       ========================================================================== */
+    .subbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+    }
+
+    .workshop-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .workshop-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ws-pill {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #F9FBFA;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .ws-pill:hover {
+      border-color: var(--ca-green);
+      color: var(--ca-green-dark);
+    }
+
+    .ws-pill.active {
+      background: var(--ca-green);
+      border-color: var(--ca-green);
+      color: #FFFFFF;
+    }
+
+    .ws-pill.done {
+      border-color: #10B981;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .ws-pill.done.active {
+      background: var(--ca-green-dark);
+      border-color: var(--ca-green-dark);
+      color: #FFFFFF;
+    }
+
+    .exam-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exam-progress-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .exam-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ca-green-dark);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #E2ECE9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ca-green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT PRINCIPAL (2 COLONNES DESKTOP, 1 COLONNE MOBILE)
+       ========================================================================== */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 20px;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ==========================================================================
+       5. CARTE CONTEXTE & MISSION
+       ========================================================================== */
+    .ctx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ctx-stock h2 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .ctx-ticker {
+      color: var(--ca-green);
+      font-weight: 800;
+    }
+
+    .ctx-type-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ca-mint);
+      color: var(--ca-green-dark);
+      border: 1px solid var(--ca-mint-border);
+    }
+
+    .event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: #F8FBFA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .metric-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .metric-val.s1 { color: #0369A1; }
+    .metric-val.r1 { color: var(--ca-green); }
+
+    .mission-box {
+      background: var(--ca-mint);
+      border-left: 4px solid var(--ca-green);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .mission-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ca-green-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .mission-text {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Bouton indice dépliable */
+    .hint-wrap {
+      margin-top: 12px;
+    }
+
+    .hint-toggle {
+      appearance: none;
+      background: #FFFBEB;
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hint-content {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #FFFDF5;
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #78350F;
+    }
+
+    .hint-content.open {
+      display: block;
+    }
+
+    /* ==========================================================================
+       6. FAUX ÉCRAN CRÉDIT AGRICOLE (100% FIDÈLE)
+       ========================================================================== */
+    .ca-phone-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(0, 90, 75, 0.1);
+    }
+
+    .ca-header {
+      background: var(--ca-green);
+      color: #FFFFFF;
+      padding: 14px 16px 12px;
+    }
+
+    .ca-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .ca-header-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ca-side-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .side-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #E0F2EE;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .side-btn.active {
+      background: #FFFFFF;
+      color: var(--ca-green-dark);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .ca-body {
+      padding: 16px;
+    }
+
+    .ca-summary-pill {
+      background: var(--ca-mint);
+      border: 1px solid var(--ca-mint-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--ca-green-dark);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ca-section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+
+    /* Radios modalités */
+    .radio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .radio-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .radio-item.selected {
+      border-color: var(--ca-green);
+      background: #F6FBF9;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .radio-label input[type="radio"] {
+      accent-color: var(--ca-green);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .sub-fields {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #CBE0DC;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-item.selected .sub-fields {
+      display: flex;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ca-input {
+      width: 100%;
+      padding: 10px 36px 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: #F2F6F5;
+      border: 1.5px solid #D1DFDC;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ca-input:focus {
+      background: #FFFFFF;
+      border-color: var(--ca-green);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-weight: 800;
+      color: var(--ca-green);
+      pointer-events: none;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ca-green-dark);
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      accent-color: var(--ca-green);
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Section 4 : Période de validité */
+    .validity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .val-radio {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #FFFFFF;
+    }
+
+    .val-radio.selected {
+      border-color: var(--ca-green);
+      background: #F6FBF9;
+      color: var(--ca-green-dark);
+    }
+
+    .val-radio input {
+      accent-color: var(--ca-green);
+      margin: 0;
+    }
+
+    .val-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .date-input-wrap {
+      margin-bottom: 16px;
+    }
+
+    .ca-date-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      background: #F2F6F5;
+      border: 1.5px solid #D1DFDC;
+      border-radius: 10px;
+    }
+
+    /* Section Ordre tactique */
+    .tactic-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tactic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tactic-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--ca-green);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .tactic-cards {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tactic-cards.open {
+      display: flex;
+    }
+
+    .tactic-card {
+      border: 1.5px solid #B9DCD5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #FAFCFB;
+    }
+
+    .tactic-dual-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tactic-or {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Alerte rouge style CA */
+    .ca-error-banner {
+      display: none;
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      border-left: 5px solid var(--err-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      color: var(--err-text);
+      font-size: 13.5px;
+    }
+
+    .ca-error-banner.visible {
+      display: block;
+    }
+
+    .ca-error-banner strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+
+    /* Bouton principal CA */
+    .ca-submit-btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--ca-green);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 125, 105, 0.28);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ca-submit-btn:hover:not(:disabled) {
+      background: var(--ca-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .ca-submit-btn:disabled {
+      background: #9DB5B0;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       7. ZONE RÉSULTAT EN DIRECT (CANVAS + VIDÉO MANIM)
+       ========================================================================== */
+    .result-panel {
+      display: none;
+    }
+
+    .result-panel.visible {
+      display: block;
+    }
+
+    .verdict-banner {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .verdict-banner.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 5px solid #10B981;
+      color: var(--ok-text);
+    }
+
+    .verdict-banner.ko {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      border-left: 5px solid var(--err-text);
+      color: #7F1D1D;
+    }
+
+    .verdict-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .media-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .media-tabs {
+      display: inline-flex;
+      background: #EDF3F1;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .media-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .media-tab.active {
+      background: #FFFFFF;
+      color: var(--ca-green-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .replay-btn {
+      appearance: none;
+      border: 1.5px solid var(--ca-green);
+      background: #FFFFFF;
+      color: var(--ca-green-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover {
+      background: var(--ca-mint);
+    }
+
+    .canvas-container {
+      width: 100%;
+      height: 250px;
+      background: #FAFDFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-container {
+      display: none;
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0F172A;
+      border: 1px solid var(--border);
+    }
+
+    .video-container video {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+    }
+
+    .manim-slot-badge {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #F4F7F6;
+      border: 1px dashed #B9CBC7;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: inline-block;
+    }
+
+    .next-action-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-next {
+      appearance: none;
+      border: none;
+      background: var(--ca-green-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-next:hover {
+      background: var(--ca-green);
+    }
+
+    /* ==========================================================================
+       8. ÉCRAN DE BILAN FINAL (COIN EXAM)
+       ========================================================================== */
+    .exam-summary-card {
+      display: none;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .exam-summary-card.visible {
+      display: block;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--ca-mint);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--ca-green-dark);
+      line-height: 1.1;
+    }
+
+    .score-msg {
+      margin: 8px 0 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .recap-table th, .recap-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .recap-table th {
+      background: #F4F7F6;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status-pill.ko { background: var(--err-bg); color: var(--err-text); }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 2px solid var(--ca-green);
+      background: #FFFFFF;
+      color: var(--ca-green-dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--ca-mint);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       BARRE DE NAVIGATION SUPÉRIEURE
+       ====================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <h1 class="brand-title">Simulateur PEA — Crédit Agricole</h1>
+        <nav class="nav-links" aria-label="Liens rapides">
+          <a class="nav-link" href="./index.html">← Retour au guide</a>
+          <a class="nav-link" href="./guide-ordres-pea-ca.pdf" target="_blank" rel="noopener">PDF</a>
+        </nav>
+      </div>
+      <div class="mode-switcher" role="tablist" aria-label="Mode du simulateur">
+        <button type="button" class="mode-btn active" id="btn-mode-guided" data-mode="guided">Parcours guidé (Cliquer → Voir)</button>
+        <button type="button" class="mode-btn" id="btn-mode-exam" data-mode="exam">Coin Exam (8 cas pièges)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       SOUS-BARRE : ATELIERS (MODE GUIDÉ) OU PROGRESSION (MODE EXAM)
+       ====================================================================== -->
+  <div class="subbar">
+    <div class="subbar-inner">
+      <div id="guided-strip" class="workshop-strip" aria-label="Liste des 7 ateliers"></div>
+      <div id="exam-strip" class="exam-bar hidden">
+        <div class="exam-progress-wrap">
+          <div class="exam-meta">
+            <span id="exam-q-label">Question 1 / 8</span>
+            <span id="exam-score-label">Score : 0 / 8</span>
+          </div>
+          <div class="progress-track">
+            <div id="exam-progress-fill" class="progress-fill" style="width: 12.5%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ZONE DE TRAVAIL PRINCIPALE
+       ====================================================================== -->
+  <main class="main-container">
+
+    <!-- Espace interactif 2 colonnes -->
+    <div id="workspace" class="workspace-grid">
+
+      <!-- COLONNE GAUCHE : CONTEXTE + RÉSULTAT EN DIRECT -->
+      <div class="col-stack">
+
+        <!-- Carte Contexte -->
+        <section class="card" aria-label="Contexte du scénario">
+          <div class="ctx-top">
+            <div class="ctx-stock">
+              <h2 id="ctx-title">TotalEnergies <span class="ctx-ticker">(TTE)</span></h2>
+              <span id="ctx-type" class="ctx-type-badge">Action liquide</span>
+            </div>
+            <div id="ctx-event" class="event-badge hidden"></div>
+          </div>
+
+          <div class="metrics-grid" id="ctx-metrics"></div>
+
+          <div class="mission-box">
+            <div class="mission-title" id="ctx-mission-label">Mission — Atelier 1</div>
+            <p class="mission-text" id="ctx-mission-text"></p>
+          </div>
+
+          <div class="hint-wrap" id="hint-wrap">
+            <button type="button" class="hint-toggle" id="btn-toggle-hint">💡 Indice : quoi cliquer ?</button>
+            <div class="hint-content" id="hint-content"></div>
+          </div>
+        </section>
+
+        <!-- Zone Résultat en direct (Canvas + Slot Manim) -->
+        <section class="card result-panel" id="result-panel" aria-live="polite">
+          <div id="verdict-banner" class="verdict-banner ok">
+            <h3 id="verdict-title" class="verdict-title"></h3>
+            <p id="verdict-text" style="margin:0;"></p>
+          </div>
+
+          <div class="media-controls">
+            <div class="media-tabs" id="media-tabs">
+              <button type="button" class="media-tab active" id="tab-canvas" data-media="canvas">Animation interactive</button>
+              <button type="button" class="media-tab hidden" id="tab-video" data-media="video">Vidéo Manim</button>
+            </div>
+            <button type="button" class="replay-btn" id="btn-replay">↻ Rejouer l'animation</button>
+          </div>
+
+          <div class="canvas-container" id="canvas-wrap">
+            <canvas id="sim-canvas"></canvas>
+          </div>
+
+          <div class="video-container" id="video-wrap">
+            <video id="manim-video" autoplay loop muted playsinline controls></video>
+          </div>
+
+          <div id="manim-slot-badge" class="manim-slot-badge"></div>
+
+          <div class="next-action-row">
+            <button type="button" class="btn-next hidden" id="btn-next-step">Atelier suivant →</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLONNE DROITE : FAUX ÉCRAN CRÉDIT AGRICOLE -->
+      <section class="ca-phone-card" aria-label="Simulateur d'écran Crédit Agricole">
+        <div class="ca-header">
+          <div class="ca-header-top">
+            <h2 class="ca-header-title" id="ca-header-title">Passage d'ordre | Acheter</h2>
+          </div>
+          <div class="ca-side-switch">
+            <button type="button" class="side-btn active" id="btn-side-buy" data-side="buy">Acheter</button>
+            <button type="button" class="side-btn" id="btn-side-sell" data-side="sell">Vendre</button>
+          </div>
+        </div>
+
+        <form class="ca-body" id="ca-order-form" novalidate>
+          <div class="ca-summary-pill">
+            <span><strong id="ca-qty-label">10 titres</strong> · <span id="ca-name-label">TTE</span></span>
+            <span>Cours : <strong id="ca-price-label">80,00 €</strong></span>
+          </div>
+
+          <!-- Bandeau d'erreur réaliste Crédit Agricole -->
+          <div class="ca-error-banner" id="ca-error-banner" role="alert">
+            <strong id="ca-error-title">Opération non autorisée</strong>
+            <span id="ca-error-msg"></span>
+          </div>
+
+          <!-- 3. Modalités (ORDRE EXACT DE L'APPLI CA) -->
+          <h3 class="ca-section-title">3. Modalités</h3>
+          <div class="radio-list">
+
+            <!-- 1) Cours limité -->
+            <div class="radio-item selected" data-mod-item="limite">
+              <label class="radio-label">
+                <input type="radio" name="modality" value="limite" checked />
+                <span>Cours limité</span>
+              </label>
+              <div class="sub-fields">
+                <div class="field-group">
+                  <label class="field-label" for="inp-limite">Limite du cours (€)</label>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-limite" class="ca-input" placeholder="Ex : 78,00" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2) Au marché -->
+            <div class="radio-item" data-mod-item="marche">
+              <label class="radio-label">
+                <input type="radio" name="modality" value="marche" />
+                <span>Au marché</span>
+              </label>
+            </div>
+
+            <!-- 3) Meilleure limite -->
+            <div class="radio-item" data-mod-item="meilleure">
+              <label class="radio-label">
+                <input type="radio" name="modality" value="meilleure" />
+                <span>Meilleure limite</span>
+              </label>
+            </div>
+
+            <!-- 4) Plage de déclenchement (LIMITE EN PREMIER, SEUIL EN SECOND) -->
+            <div class="radio-item" data-mod-item="plage">
+              <label class="radio-label">
+                <input type="radio" name="modality" value="plage" />
+                <span>Plage de déclenchement</span>
+              </label>
+              <div class="sub-fields">
+                <label class="check-label hidden" id="wrap-trail-plage">
+                  <input type="checkbox" id="chk-trail-plage" />
+                  <span>Activer l'option suiveur</span>
+                </label>
+                <div class="field-group">
+                  <label class="field-label" for="inp-plage-limite">Limite (€)</label>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-plage-limite" class="ca-input" placeholder="Indiquez la limite souhaitée" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="inp-plage-seuil">Seuil de déclenchement (€)</label>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-plage-seuil" class="ca-input" placeholder="Indiquez le seuil souhaité" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5) Seuil de déclenchement -->
+            <div class="radio-item" data-mod-item="seuil">
+              <label class="radio-label">
+                <input type="radio" name="modality" value="seuil" />
+                <span>Seuil de déclenchement</span>
+              </label>
+              <div class="sub-fields">
+                <label class="check-label hidden" id="wrap-trail-seuil">
+                  <input type="checkbox" id="chk-trail-seuil" />
+                  <span>Activer l'option suiveur</span>
+                </label>
+                <div class="field-group">
+                  <label class="field-label" for="inp-seuil">Seuil de déclenchement (€)</label>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-seuil" class="ca-input" placeholder="Indiquez le seuil souhaité" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 4. Période de validité -->
+          <h3 class="ca-section-title">4. Période de validité</h3>
+          <div class="validity-grid">
+            <label class="val-radio selected" data-val-item="jour">
+              <input type="radio" name="validity" value="jour" checked />
+              <span>Jour</span>
+            </label>
+            <label class="val-radio" data-val-item="fin_mois">
+              <input type="radio" name="validity" value="fin_mois" />
+              <span>Fin de mois</span>
+            </label>
+            <label class="val-radio" data-val-item="max" style="grid-column: span 2;">
+              <input type="radio" name="validity" value="max" />
+              <span>Validité maximale</span>
+              <span class="val-note">1 an glissant</span>
+            </label>
+            <label class="val-radio" data-val-item="date" style="grid-column: span 2;">
+              <input type="radio" name="validity" value="date" />
+              <span>Date personnalisée (JJ/MM/AAAA)</span>
+            </label>
+          </div>
+
+          <div class="date-input-wrap hidden" id="wrap-custom-date">
+            <input type="date" id="inp-custom-date" class="ca-date-input" value="2026-12-30" />
+          </div>
+
+          <!-- Ordre tactique (facultatif) : UNIQUEMENT Acheter + hors Plage/Seuil -->
+          <div class="tactic-section" id="tactic-section">
+            <div class="tactic-header">
+              <span class="tactic-title">Ordre tactique (facultatif)</span>
+              <label class="switch" aria-label="Activer l'ordre tactique">
+                <input type="checkbox" id="chk-tactic-toggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="tactic-cards" id="tactic-cards">
+              <!-- Sécuriser le gain -->
+              <div class="tactic-card">
+                <label class="check-label">
+                  <input type="checkbox" id="chk-tactic-gain" />
+                  <span>Sécuriser le gain (Cours limité)</span>
+                </label>
+                <div class="tactic-dual-inputs">
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-tactic-gain-pct" class="ca-input" placeholder="Variation" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <span class="tactic-or">ou</span>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-tactic-gain-eur" class="ca-input" placeholder="Cours" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Limiter la perte -->
+              <div class="tactic-card">
+                <label class="check-label" style="margin-bottom:6px;">
+                  <input type="checkbox" id="chk-tactic-loss" />
+                  <span>Limiter la perte (Seuil de déclenchement)</span>
+                </label>
+                <label class="check-label" style="margin-left:22px; font-size:12.5px;">
+                  <input type="checkbox" id="chk-tactic-loss-trail" />
+                  <span>Activer l'option suiveur</span>
+                </label>
+                <div class="tactic-dual-inputs">
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-tactic-loss-pct" class="ca-input" placeholder="Variation" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <span class="tactic-or">ou</span>
+                  <div class="input-wrap">
+                    <input type="text" inputmode="decimal" id="inp-tactic-loss-eur" class="ca-input" placeholder="Cours" />
+                    <span class="input-suffix">€</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="ca-submit-btn" id="btn-submit-order">Poursuivre et tester l'ordre</button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- ====================================================================
+         ÉCRAN DE BILAN FINAL (MODE EXAM)
+         ==================================================================== -->
+    <section class="card exam-summary-card" id="exam-summary-card" aria-label="Bilan de l'examen">
+      <div class="score-hero">
+        <div class="score-big" id="final-score">0 / 8</div>
+        <p class="score-msg" id="final-appreciation"></p>
+      </div>
+
+      <table class="recap-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Titre &amp; Cas</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="recap-tbody"></tbody>
+      </table>
+
+      <div class="summary-actions">
+        <button type="button" class="btn-next" id="btn-restart-exam">↻ Recommencer l'exam</button>
+        <button type="button" class="btn-secondary" id="btn-review-guided">Revoir les ateliers ratés</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. UTILITAIRES DE FORMATAGE ET PARSING (VIRGULE ET POINT ACCEPTÉS)
+         ====================================================================== */
+      function parseNum(str) {
+        if (typeof str !== 'string') return NaN;
+        var clean = str.trim().replace(/\s+/g, '').replace(',', '.');
+        if (clean === '') return NaN;
+        var val = parseFloat(clean);
+        return isNaN(val) ? NaN : val;
+      }
+
+      function fmtEur(val) {
+        return Number(val).toFixed(2).replace('.', ',') + ' €';
+      }
+
+      function fmtInput(val) {
+        return Number(val).toFixed(2).replace('.', ',');
+      }
+
+      /* ======================================================================
+         2. CASTING PÉDAGOGIQUE (5 TITRES CONNUS)
+         ====================================================================== */
+      var STOCKS = {
+        TTE: {
+          name: 'TotalEnergies',
+          ticker: 'TTE',
+          type: 'Action liquide (CAC 40)',
+          price: 80.00,
+          s1: 78.00,
+          r1: 82.50,
+          qty: 10,
+          pru: 74.00
+        },
+        ESE: {
+          name: 'S&P 500 (BNP Easy)',
+          ticker: 'ESE',
+          type: 'ETF Cœur PEA',
+          price: 28.00,
+          s1: 27.20,
+          r1: 29.00,
+          qty: 30,
+          pru: null
+        },
+        STLAP: {
+          name: 'Stellantis',
+          ticker: 'STLAP',
+          type: 'Ligne en perte (couteau qui tombe)',
+          price: 3.00,
+          s1: 2.70,
+          r1: 3.40,
+          qty: 200,
+          pru: 4.50
+        },
+        STMPA: {
+          name: 'STMicroelectronics',
+          ticker: 'STMPA',
+          type: 'Cyclique nerveuse',
+          price: 42.00,
+          s1: 39.50,
+          r1: 45.00,
+          qty: 20,
+          pru: 35.00
+        },
+        UBI: {
+          name: 'Ubisoft',
+          ticker: 'UBI',
+          type: 'Titre à gaps (carnet creux)',
+          price: 12.00,
+          s1: 11.20,
+          r1: 13.00,
+          qty: 50,
+          pru: null
+        }
+      };
+
+      /* ======================================================================
+         3. DÉFINITION DES 7 ATELIERS GUIDÉS
+         ====================================================================== */
+      var WORKSHOPS = [
+        {
+          id: 1,
+          short: '1. ETF repli',
+          stock: 'ESE',
+          showPru: false,
+          event: '',
+          mission: 'Acheter 30 parts de l’ETF S&P 500 sur son support S1 (27,20 €) en respectant la règle absolue des ETF.',
+          hint: 'Onglet <strong>Acheter</strong> → <strong>Cours limité</strong> à <strong>27,20 €</strong>. Laissez l’Ordre tactique désactivé (jamais de stop ni de tactique sur un ETF).',
+          videoId: '01_etf_limite',
+          evaluate: function (o) {
+            if (o.side !== 'buy') return { ok: false, anim: 'etf_stop', msg: 'Vous êtes sur Vendre ! Il faut passer sur l’onglet Acheter pour renforcer sur S1.' };
+            if (o.tactic) return { ok: false, anim: 'etf_stop', msg: 'Piège ETF ! L’Ordre tactique est interdit sur un ETF : une respiration normale de −4 % vous sortirait avant le rebond.' };
+            if (o.modality !== 'limite') return { ok: false, anim: 'etf_stop', msg: 'Sur un ETF, seul le Cours limité est autorisé (jamais Au marché ni Seuil/Plage).' };
+            if (isNaN(o.limite) || o.limite < 27.00 || o.limite > 27.40) return { ok: false, anim: 'limit_buy', msg: 'Visez le support S1 autour de 27,20 € (entre 27,00 € et 27,40 €).' };
+            return { ok: true, anim: 'limit_buy', msg: 'Parfait ! Sur un ETF Cœur, on pose toujours un Cours limité simple sur S1 (27,20 €). L’ordre attend le repli sans frais inutiles.' };
+          }
+        },
+        {
+          id: 2,
+          short: '2. Purge STLAP',
+          stock: 'STLAP',
+          showPru: true,
+          event: '',
+          mission: 'Alléger vos 200 titres Stellantis sur la résistance R1 (3,40 €) pour purger la ligne sans brader.',
+          hint: 'Onglet <strong>Vendre</strong> → <strong>Cours limité</strong> à <strong>3,40 €</strong>. Ne mettez jamais une limite sous le cours actuel (3,00 €), sinon ça vend tout de suite !',
+          videoId: '02_stlap_purge',
+          evaluate: function (o) {
+            if (o.side !== 'sell') return { ok: false, anim: 'limit_sell', msg: 'Il faut alléger la position : passez sur l’onglet Vendre.' };
+            if (o.modality === 'seuil' || o.modality === 'plage') return { ok: false, anim: 'limit_sell', msg: 'Pas de stop-loss ni de suiveur sur une ligne déjà en perte que l’on veut purger plus haut sur R1 : utilisez Cours limité.' };
+            if (o.modality !== 'limite') return { ok: false, anim: 'immediate_sell', msg: 'Utilisez Cours limité pour vendre précisément sur R1 (3,40 €), pas Au marché.' };
+            if (isNaN(o.limite) || o.limite < 3.30 || o.limite > 3.50) return { ok: false, anim: 'limit_sell', msg: 'Placez votre limite de vente sur la résistance R1 (3,40 €).' };
+            return { ok: true, anim: 'limit_sell', msg: 'Bien joué ! Votre ordre de purge attend patiemment que STLAP rebondisse vers R1 (3,40 €) pour alléger.' };
+          }
+        },
+        {
+          id: 3,
+          short: '3. Stop fixe',
+          stock: 'TTE',
+          showPru: true,
+          event: '',
+          mission: 'Protéger votre plus-value sur TotalEnergies (80,00 €) si le cours casse 79,00 €, sans vendre tout de suite.',
+          hint: 'Onglet <strong>Vendre</strong> → <strong>Seuil de déclenchement</strong> (option suiveur décochée) à <strong>79,00 €</strong>.',
+          videoId: '03_tte_stop_fixe',
+          evaluate: function (o) {
+            if (o.side !== 'sell') return { ok: false, anim: 'stop_fixe', msg: 'Pour protéger une position détenue, passez sur l’onglet Vendre.' };
+            if (o.modality !== 'seuil') return { ok: false, anim: 'stop_fixe', msg: 'Sur une action très liquide du CAC 40 comme TTE, le vrai stop-loss fixe est le Seuil de déclenchement.' };
+            if (o.trailSeuil) return { ok: false, anim: 'trailing', msg: 'Ici on demande un stop-loss fixe (décochez l’option suiveur).' };
+            if (isNaN(o.seuil) || o.seuil < 78.80 || o.seuil > 79.20) return { ok: false, anim: 'stop_fixe', msg: 'Saisissez un seuil autour de 79,00 €.' };
+            return { ok: true, anim: 'stop_fixe', msg: 'Exact ! L’ordre dort tant que TTE reste au-dessus de 79,00 €, et vend au marché si 79,00 € est touché.' };
+          }
+        },
+        {
+          id: 4,
+          short: '4. Suiveur + Div.',
+          stock: 'TTE',
+          showPru: true,
+          event: '📅 Détachement dividende 0,90 € le 31/12/2026',
+          mission: 'Poser un stop suiveur avec 2 à 3 % d’air (77,60 € à 78,40 €) en évitant qu’il saute au détachement du dividende du 31/12/2026.',
+          hint: 'Onglet <strong>Vendre</strong> → <strong>Seuil de déclenchement</strong> + cocher <strong>Activer l’option suiveur</strong> → Seuil entre <strong>77,60 €</strong> et <strong>78,40 €</strong> → Validité <strong>Date personnalisée</strong> ≤ <strong>30/12/2026</strong> (ou Jour).',
+          videoId: '04_tte_suiveur_dividende',
+          evaluate: function (o) {
+            if (o.side !== 'sell') return { ok: false, anim: 'trailing', msg: 'Le stop suiveur sur titres détenus se pose dans l’onglet Vendre.' };
+            if (o.modality !== 'seuil' || !o.trailSeuil) return { ok: false, anim: 'trailing', msg: 'Cochez Seuil de déclenchement ET la case Activer l’option suiveur.' };
+            if (isNaN(o.seuil) || o.seuil < 77.50 || o.seuil > 78.50) return { ok: false, anim: 'trailing', msg: 'Pour laisser 2 à 3 % d’air sous 80,00 €, placez le seuil initial entre 77,60 € et 78,40 €.' };
+            if (o.validity === 'max' || o.validity === 'fin_mois' || (o.validity === 'date' && o.customDate > '2026-12-30')) {
+              return { ok: false, anim: 'dividend_trap', msg: 'Piège du dividende ! Avec cette validité, la baisse mécanique de −0,90 € le 31/12 à 9h00 risque de déclencher votre stop. Choisissez Jour ou une date ≤ 30/12/2026.' };
+            }
+            return { ok: true, anim: 'trailing', msg: 'Bravo ! Votre stop suiveur laisse respirer TTE de 2–3 %, monte automatiquement avec la hausse, et expire avant le détachement du coupon.' };
+          }
+        },
+        {
+          id: 5,
+          short: '5. Tactique ±1%',
+          stock: 'TTE',
+          showPru: false,
+          event: '',
+          mission: 'Tenter un coup court terme : acheter 10 TTE tout de suite (limite 80,00 € à 80,20 €) tout en programmant un gain vers R1 (82,50 €) et une perte vers S1 (78,00 €).',
+          hint: 'Onglet <strong>Acheter</strong> → <strong>Cours limité</strong> (80,00 € à 80,20 €) → activer <strong>Ordre tactique</strong> → cocher Gain (<strong>82,50 €</strong>) et Perte (<strong>78,00 €</strong>).',
+          videoId: '05_tte_tactique',
+          evaluate: function (o) {
+            if (o.side !== 'buy') return { ok: false, anim: 'tactic', msg: 'L’Ordre tactique n’existe que dans l’onglet Acheter.' };
+            if (o.modality !== 'limite' || isNaN(o.limite) || o.limite < 80.00 || o.limite > 80.25) return { ok: false, anim: 'tactic', msg: 'Pour acheter tout de suite proprement, saisissez un Cours limité entre 80,00 € et 80,20 €.' };
+            if (!o.tactic || !o.tacticGainOn || !o.tacticLossOn) return { ok: false, anim: 'tactic', msg: 'Activez l’Ordre tactique tout en bas et cochez les deux cases : Sécuriser le gain ET Limiter la perte.' };
+            if (o.tacticGainEur < 81.50 || o.tacticLossEur > 79.00) return { ok: false, anim: 'tactic', msg: 'Visez R1 pour le gain (autour de 82,50 €) et S1 pour la perte (autour de 78,00 €).' };
+            return { ok: true, anim: 'tactic', msg: 'Parfait ! Dès l’achat exécuté, le Crédit Agricole pose deux ventes liées (OCO, valables 1 an) : la première exécutée annule automatiquement l’autre.' };
+          }
+        },
+        {
+          id: 6,
+          short: '6. Cassure R1',
+          stock: 'STMPA',
+          showPru: false,
+          event: '',
+          mission: 'Acheter 20 STMicroelectronics UNIQUEMENT si elle casse sa résistance R1 (45,00 €), sans jamais payer plus de 45,60 €.',
+          hint: 'Onglet <strong>Acheter</strong> → <strong>Plage de déclenchement</strong> → <strong>Limite : 45,60 €</strong> (en premier !) puis <strong>Seuil : 45,00 €</strong> (en second).',
+          videoId: '06_stmpa_cassure_plage',
+          evaluate: function (o) {
+            if (o.side !== 'buy') return { ok: false, anim: 'plage_buy', msg: 'Il s’agit d’un achat sur cassure : passez sur l’onglet Acheter.' };
+            if (o.modality !== 'plage') return { ok: false, anim: 'plage_buy', msg: 'Pour acheter sur cassure avec un prix maximum (plafond), choisissez Plage de déclenchement.' };
+            if (Math.abs(o.plageSeuil - 45.00) > 0.20 || Math.abs(o.plageLimite - 45.60) > 0.25) return { ok: false, anim: 'plage_buy', msg: 'Saisissez Limite = 45,60 € (plafond) et Seuil = 45,00 € (déclenchement sur R1).' };
+            return { ok: true, anim: 'plage_buy', msg: 'Impeccable ! L’ordre dort sous 45,00 €, se réveille à la cassure de R1 et achète sans jamais dépasser 45,60 €.' };
+          }
+        },
+        {
+          id: 7,
+          short: '7. Gaps UBI',
+          stock: 'UBI',
+          showPru: false,
+          event: '⚠️ Résultats demain à 8h00 (risque de gap)',
+          mission: 'Poser un stop-loss sous S1 (11,20 €) sur Ubisoft tout en refusant de brader sous 10,80 € en cas de carnet creux.',
+          hint: 'Onglet <strong>Vendre</strong> → <strong>Plage de déclenchement</strong> → <strong>Limite : 10,80 €</strong> (plancher, en premier) puis <strong>Seuil : 11,20 €</strong> (en second).',
+          videoId: '07_ubi_plage_vente',
+          evaluate: function (o) {
+            if (o.side !== 'sell') return { ok: false, anim: 'plage_sell', msg: 'Il s’agit d’une protection à la vente : passez sur l’onglet Vendre.' };
+            if (o.modality !== 'plage') return { ok: false, anim: 'plage_sell', msg: 'Pour un stop-loss avec un prix plancher sur un titre à carnet creux, choisissez Plage de déclenchement.' };
+            if (Math.abs(o.plageSeuil - 11.20) > 0.15 || Math.abs(o.plageLimite - 10.80) > 0.15) return { ok: false, anim: 'plage_sell', msg: 'Saisissez Limite = 10,80 € (plancher) et Seuil = 11,20 € (S1).' };
+            return { ok: true, anim: 'plage_sell', msg: 'Parfait ! Vous vendez entre 11,20 € et 10,80 €. Attention toutefois : si UBI ouvre en gap sous 10,80 €, l’ordre ne s’exécute pas.' };
+          }
+        }
+      ];
+
+      /* ======================================================================
+         4. DÉFINITION DES 8 QUESTIONS DU COIN EXAM
+         ====================================================================== */
+      var EXAM_QUESTIONS = [
+        {
+          id: 1,
+          label: 'TTE — Stop fixe sous 79,00 €',
+          workshopLink: 3,
+          stock: 'TTE',
+          showPru: true,
+          event: '',
+          mission: 'Protéger vos 10 TotalEnergies (80,00 €) si le cours casse 79,00 €, sans vendre maintenant.',
+          videoId: '03_tte_stop_fixe',
+          evaluate: WORKSHOPS[2].evaluate
+        },
+        {
+          id: 2,
+          label: 'ESE (ETF) — Renfort sur S1',
+          workshopLink: 1,
+          stock: 'ESE',
+          showPru: false,
+          event: '',
+          mission: 'Renforcer 30 parts de l’ETF S&P 500 sur son support S1 à 27,20 €.',
+          videoId: '01_etf_limite',
+          evaluate: WORKSHOPS[0].evaluate
+        },
+        {
+          id: 3,
+          label: 'TTE — Suiveur avant dividende',
+          workshopLink: 4,
+          stock: 'TTE',
+          showPru: true,
+          event: '📅 Dividende 0,90 € détaché le 31/12/2026',
+          mission: 'Poser un stop suiveur calme (2 à 3 % d’air) sur TTE sans vous faire sortir par le détachement du dividende.',
+          videoId: '04_tte_suiveur_dividende',
+          evaluate: WORKSHOPS[3].evaluate
+        },
+        {
+          id: 4,
+          label: 'STLAP — Purge sur R1',
+          workshopLink: 2,
+          stock: 'STLAP',
+          showPru: true,
+          event: '',
+          mission: 'Alléger vos 200 Stellantis (PRU 4,50 €) sur la résistance R1 (3,40 €).',
+          videoId: '02_stlap_purge',
+          evaluate: WORKSHOPS[1].evaluate
+        },
+        {
+          id: 5,
+          label: 'TTE — Ordre tactique (±1 %)',
+          workshopLink: 5,
+          stock: 'TTE',
+          showPru: false,
+          event: '',
+          mission: 'Coup court terme : acheter 10 TTE tout de suite (80,00 €–80,20 €) encadré en gain (≥ 80,95 €) et en perte (≤ 79,20 €).',
+          videoId: '05_tte_tactique',
+          evaluate: function (o) {
+            if (o.side !== 'buy' || o.modality !== 'limite' || isNaN(o.limite) || o.limite < 80.00 || o.limite > 80.25) {
+              return { ok: false, anim: 'tactic', msg: 'Achetez en Cours limité entre 80,00 € et 80,20 €.' };
+            }
+            if (!o.tactic || !o.tacticGainOn || !o.tacticLossOn) {
+              return { ok: false, anim: 'tactic', msg: 'Activez l’Ordre tactique et cochez Sécuriser le gain + Limiter la perte.' };
+            }
+            if (o.tacticGainEur < 80.95 || o.tacticLossEur > 79.20) {
+              return { ok: false, anim: 'tactic', msg: 'Le gain doit être ≥ 80,95 € et la perte ≤ 79,20 €.' };
+            }
+            return { ok: true, anim: 'tactic', msg: 'Validé ! L’écart minimum de 1 % est respecté des deux côtés et les deux ventes sont liées (OCO).' };
+          }
+        },
+        {
+          id: 6,
+          label: 'STMPA — Cassure R1 en Plage',
+          workshopLink: 6,
+          stock: 'STMPA',
+          showPru: false,
+          event: '',
+          mission: 'Acheter 20 STMicroelectronics sur cassure de R1 (45,00 €) avec un plafond strict à 45,60 €.',
+          videoId: '06_stmpa_cassure_plage',
+          evaluate: WORKSHOPS[5].evaluate
+        },
+        {
+          id: 7,
+          label: 'STMPA — Suiveur large (4–5 %)',
+          workshopLink: 4,
+          stock: 'STMPA',
+          showPru: true,
+          event: '',
+          mission: 'Cyclique nerveuse en gain (PRU 35,00 €) : laisser courir la hausse avec un stop suiveur large de 4 à 5 % (seuil entre 39,50 € et 40,50 €).',
+          videoId: '04_tte_suiveur_dividende',
+          evaluate: function (o) {
+            if (o.side !== 'sell' || o.modality !== 'seuil' || !o.trailSeuil) {
+              return { ok: false, anim: 'trailing', msg: 'Choisissez Vendre → Seuil de déclenchement + Activer l’option suiveur.' };
+            }
+            if (isNaN(o.seuil) || o.seuil < 39.50 || o.seuil > 40.50) {
+              return { ok: false, anim: 'trailing', msg: 'Sur une cyclique nerveuse à 42,00 €, un écart trop serré saute au premier bruit : laissez 4 à 5 % (seuil entre 39,50 € et 40,50 €).' };
+            }
+            return { ok: true, anim: 'trailing', msg: 'Excellent ! Avec 4 à 5 % d’air, vous absorbez la volatilité de STMPA tout en sécurisant votre plus-value.' };
+          }
+        },
+        {
+          id: 8,
+          label: 'UBI — Stop Plage sur carnet creux',
+          workshopLink: 7,
+          stock: 'UBI',
+          showPru: false,
+          event: '⚠️ Carnet creux / risque de gap',
+          mission: 'Poser un stop-loss sous S1 (11,20 €) sur Ubisoft sans jamais vendre sous 10,80 €.',
+          videoId: '07_ubi_plage_vente',
+          evaluate: WORKSHOPS[6].evaluate
+        }
+      ];
+
+      /* ======================================================================
+         5. ÉTAT GLOBAL DE L'APPLICATION
+         ====================================================================== */
+      var state = {
+        mode: 'guided', // 'guided' | 'exam'
+        workshopIdx: 0,
+        completedWorkshops: {},
+        examIdx: 0,
+        examResults: [], // { id, label, ok, workshopLink }
+        examLocked: false,
+        side: 'buy',
+        lastAnimConfig: null,
+        animFrameId: null
+      };
+
+      /* ======================================================================
+         6. RÉFÉRENCES DOM
+         ====================================================================== */
+      var dom = {
+        btnModeGuided: document.getElementById('btn-mode-guided'),
+        btnModeExam: document.getElementById('btn-mode-exam'),
+        guidedStrip: document.getElementById('guided-strip'),
+        examStrip: document.getElementById('exam-strip'),
+        examQLabel: document.getElementById('exam-q-label'),
+        examScoreLabel: document.getElementById('exam-score-label'),
+        examProgressFill: document.getElementById('exam-progress-fill'),
+        workspace: document.getElementById('workspace'),
+        examSummaryCard: document.getElementById('exam-summary-card'),
+
+        ctxTitle: document.getElementById('ctx-title'),
+        ctxType: document.getElementById('ctx-type'),
+        ctxEvent: document.getElementById('ctx-event'),
+        ctxMetrics: document.getElementById('ctx-metrics'),
+        ctxMissionLabel: document.getElementById('ctx-mission-label'),
+        ctxMissionText: document.getElementById('ctx-mission-text'),
+        hintWrap: document.getElementById('hint-wrap'),
+        btnToggleHint: document.getElementById('btn-toggle-hint'),
+        hintContent: document.getElementById('hint-content'),
+
+        caHeaderTitle: document.getElementById('ca-header-title'),
+        btnSideBuy: document.getElementById('btn-side-buy'),
+        btnSideSell: document.getElementById('btn-side-sell'),
+        caQtyLabel: document.getElementById('ca-qty-label'),
+        caNameLabel: document.getElementById('ca-name-label'),
+        caPriceLabel: document.getElementById('ca-price-label'),
+        caErrorBanner: document.getElementById('ca-error-banner'),
+        caErrorTitle: document.getElementById('ca-error-title'),
+        caErrorMsg: document.getElementById('ca-error-msg'),
+        form: document.getElementById('ca-order-form'),
+
+        inpLimite: document.getElementById('inp-limite'),
+        inpPlageLimite: document.getElementById('inp-plage-limite'),
+        inpPlageSeuil: document.getElementById('inp-plage-seuil'),
+        inpSeuil: document.getElementById('inp-seuil'),
+        wrapTrailPlage: document.getElementById('wrap-trail-plage'),
+        wrapTrailSeuil: document.getElementById('wrap-trail-seuil'),
+        chkTrailPlage: document.getElementById('chk-trail-plage'),
+        chkTrailSeuil: document.getElementById('chk-trail-seuil'),
+
+        wrapCustomDate: document.getElementById('wrap-custom-date'),
+        inpCustomDate: document.getElementById('inp-custom-date'),
+
+        tacticSection: document.getElementById('tactic-section'),
+        chkTacticToggle: document.getElementById('chk-tactic-toggle'),
+        tacticCards: document.getElementById('tactic-cards'),
+        chkTacticGain: document.getElementById('chk-tactic-gain'),
+        inpTacticGainPct: document.getElementById('inp-tactic-gain-pct'),
+        inpTacticGainEur: document.getElementById('inp-tactic-gain-eur'),
+        chkTacticLoss: document.getElementById('chk-tactic-loss'),
+        chkTacticLossTrail: document.getElementById('chk-tactic-loss-trail'),
+        inpTacticLossPct: document.getElementById('inp-tactic-loss-pct'),
+        inpTacticLossEur: document.getElementById('inp-tactic-loss-eur'),
+        btnSubmit: document.getElementById('btn-submit-order'),
+
+        resultPanel: document.getElementById('result-panel'),
+        verdictBanner: document.getElementById('verdict-banner'),
+        verdictTitle: document.getElementById('verdict-title'),
+        verdictText: document.getElementById('verdict-text'),
+        tabCanvas: document.getElementById('tab-canvas'),
+        tabVideo: document.getElementById('tab-video'),
+        btnReplay: document.getElementById('btn-replay'),
+        canvasWrap: document.getElementById('canvas-wrap'),
+        canvas: document.getElementById('sim-canvas'),
+        videoWrap: document.getElementById('video-wrap'),
+        manimVideo: document.getElementById('manim-video'),
+        manimSlotBadge: document.getElementById('manim-slot-badge'),
+        btnNextStep: document.getElementById('btn-next-step'),
+
+        finalScore: document.getElementById('final-score'),
+        finalAppreciation: document.getElementById('final-appreciation'),
+        recapTbody: document.getElementById('recap-tbody'),
+        btnRestartExam: document.getElementById('btn-restart-exam'),
+        btnReviewGuided: document.getElementById('btn-review-guided')
+      };
+
+      /* ======================================================================
+         7. GESTION DU SCÉNARIO ACTIF & RENDU DU CONTEXTE
+         ====================================================================== */
+      function getCurrentScenario() {
+        return state.mode === 'guided' ? WORKSHOPS[state.workshopIdx] : EXAM_QUESTIONS[state.examIdx];
+      }
+
+      function renderWorkshopStrip() {
+        dom.guidedStrip.innerHTML = '';
+        WORKSHOPS.forEach(function (ws, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var isDone = !!state.completedWorkshops[ws.id];
+          btn.className = 'ws-pill' + (idx === state.workshopIdx ? ' active' : '') + (isDone ? ' done' : '');
+          btn.innerHTML = (isDone ? '✓ ' : '') + ws.short;
+          btn.addEventListener('click', function () {
+            state.workshopIdx = idx;
+            loadScenario();
+          });
+          dom.guidedStrip.appendChild(btn);
+        });
+      }
+
+      function updateExamBar() {
+        var score = state.examResults.filter(function (r) { return r.ok; }).length;
+        dom.examQLabel.textContent = 'Question ' + (state.examIdx + 1) + ' / ' + EXAM_QUESTIONS.length;
+        dom.examScoreLabel.textContent = 'Score : ' + score + ' / ' + EXAM_QUESTIONS.length;
+        var pct = ((state.examIdx + 1) / EXAM_QUESTIONS.length) * 100;
+        dom.examProgressFill.style.width = pct + '%';
+      }
+
+      function resetForm() {
+        hideError();
+        setSide('buy');
+        selectModality('limite');
+        selectValidity('jour');
+        dom.inpLimite.value = '';
+        dom.inpPlageLimite.value = '';
+        dom.inpPlageSeuil.value = '';
+        dom.inpSeuil.value = '';
+        dom.chkTrailPlage.checked = false;
+        dom.chkTrailSeuil.checked = false;
+        dom.inpCustomDate.value = '2026-12-30';
+        dom.chkTacticToggle.checked = false;
+        dom.tacticCards.classList.remove('open');
+        dom.chkTacticGain.checked = false;
+        dom.chkTacticLoss.checked = false;
+        dom.chkTacticLossTrail.checked = false;
+        dom.inpTacticGainPct.value = '';
+        dom.inpTacticGainEur.value = '';
+        dom.inpTacticLossPct.value = '';
+        dom.inpTacticLossEur.value = '';
+        dom.btnSubmit.disabled = false;
+        state.examLocked = false;
+      }
+
+      function loadScenario() {
+        var sc = getCurrentScenario();
+        var st = STOCKS[sc.stock];
+
+        dom.workspace.classList.remove('hidden');
+        dom.examSummaryCard.classList.remove('visible');
+        dom.resultPanel.classList.remove('visible');
+        dom.hintContent.classList.remove('open');
+
+        // Titre & badges
+        dom.ctxTitle.innerHTML = st.name + ' <span class="ctx-ticker">(' + st.ticker + ')</span>';
+        dom.ctxType.textContent = st.type;
+        if (sc.event) {
+          dom.ctxEvent.textContent = sc.event;
+          dom.ctxEvent.classList.remove('hidden');
+        } else {
+          dom.ctxEvent.classList.add('hidden');
+        }
+
+        // Métriques S1 / R1 / Cours / Quantité / PRU
+        var metricsHtml =
+          '<div class="metric-box"><div class="metric-label">Cours actuel</div><div class="metric-val">' + fmtEur(st.price) + '</div></div>' +
+          '<div class="metric-box"><div class="metric-label">Support S1</div><div class="metric-val s1">' + fmtEur(st.s1) + '</div></div>' +
+          '<div class="metric-box"><div class="metric-label">Résistance R1</div><div class="metric-val r1">' + fmtEur(st.r1) + '</div></div>' +
+          '<div class="metric-box"><div class="metric-label">Quantité</div><div class="metric-val">' + st.qty + ' titres</div></div>';
+
+        if (sc.showPru && st.pru !== null) {
+          metricsHtml += '<div class="metric-box"><div class="metric-label">Votre PRU</div><div class="metric-val">' + fmtEur(st.pru) + '</div></div>';
+        }
+        dom.ctxMetrics.innerHTML = metricsHtml;
+
+        // Mission & Indice
+        if (state.mode === 'guided') {
+          dom.ctxMissionLabel.textContent = 'Mission — Atelier ' + sc.id + ' / ' + WORKSHOPS.length;
+          dom.hintWrap.classList.remove('hidden');
+          dom.hintContent.innerHTML = sc.hint;
+          renderWorkshopStrip();
+        } else {
+          dom.ctxMissionLabel.textContent = 'Cas piège ' + (state.examIdx + 1) + ' / ' + EXAM_QUESTIONS.length + ' (Sans indice)';
+          dom.hintWrap.classList.add('hidden');
+          updateExamBar();
+        }
+        dom.ctxMissionText.textContent = sc.mission;
+
+        // Rappel dans le faux écran CA
+        dom.caQtyLabel.textContent = st.qty + ' titres';
+        dom.caNameLabel.textContent = st.ticker;
+        dom.caPriceLabel.textContent = fmtEur(st.price);
+
+        resetForm();
+      }
+
+      /* ======================================================================
+         8. LOGIQUE D'INTERFACE DU FAUX ÉCRAN CRÉDIT AGRICOLE
+         ====================================================================== */
+      function getSelectedModality() {
+        var checked = dom.form.querySelector('input[name="modality"]:checked');
+        return checked ? checked.value : 'limite';
+      }
+
+      function getSelectedValidity() {
+        var checked = dom.form.querySelector('input[name="validity"]:checked');
+        return checked ? checked.value : 'jour';
+      }
+
+      function updateConditionalFields() {
+        var mod = getSelectedModality();
+        var isSell = state.side === 'sell';
+
+        // Option suiveur visible UNIQUEMENT en mode Vendre
+        dom.wrapTrailPlage.classList.toggle('hidden', !isSell);
+        dom.wrapTrailSeuil.classList.toggle('hidden', !isSell);
+        if (!isSell) {
+          dom.chkTrailPlage.checked = false;
+          dom.chkTrailSeuil.checked = false;
+        }
+
+        // Ordre tactique visible UNIQUEMENT en Acheter ET hors Plage/Seuil
+        var showTactic = !isSell && mod !== 'plage' && mod !== 'seuil';
+        dom.tacticSection.classList.toggle('hidden', !showTactic);
+        if (!showTactic) {
+          dom.chkTacticToggle.checked = false;
+          dom.tacticCards.classList.remove('open');
+        }
+      }
+
+      function setSide(side) {
+        state.side = side;
+        dom.btnSideBuy.classList.toggle('active', side === 'buy');
+        dom.btnSideSell.classList.toggle('active', side === 'sell');
+        dom.caHeaderTitle.textContent = "Passage d'ordre | " + (side === 'buy' ? 'Acheter' : 'Vendre');
+        updateConditionalFields();
+        hideError();
+      }
+
+      function selectModality(mod) {
+        var radios = dom.form.querySelectorAll('input[name="modality"]');
+        radios.forEach(function (r) {
+          r.checked = r.value === mod;
+          r.closest('.radio-item').classList.toggle('selected', r.checked);
+        });
+        updateConditionalFields();
+        hideError();
+      }
+
+      function selectValidity(val) {
+        var radios = dom.form.querySelectorAll('input[name="validity"]');
+        radios.forEach(function (r) {
+          r.checked = r.value === val;
+          r.closest('.val-radio').classList.toggle('selected', r.checked);
+        });
+        dom.wrapCustomDate.classList.toggle('hidden', val !== 'date');
+      }
+
+      function showError(title, msg) {
+        dom.caErrorTitle.textContent = title;
+        dom.caErrorMsg.textContent = msg;
+        dom.caErrorBanner.classList.add('visible');
+      }
+
+      function hideError() {
+        dom.caErrorBanner.classList.remove('visible');
+      }
+
+      // Synchronisation % <-> € pour Ordre tactique
+      function getRefBuyPrice() {
+        var sc = getCurrentScenario();
+        var st = STOCKS[sc.stock];
+        if (getSelectedModality() === 'limite') {
+          var lim = parseNum(dom.inpLimite.value);
+          if (!isNaN(lim) && lim > 0) return lim;
+        }
+        return st.price;
+      }
+
+      dom.inpTacticGainPct.addEventListener('input', function () {
+        var pct = parseNum(dom.inpTacticGainPct.value);
+        if (!isNaN(pct)) {
+          dom.chkTacticGain.checked = true;
+          dom.inpTacticGainEur.value = fmtInput(getRefBuyPrice() * (1 + Math.abs(pct) / 100));
+        }
+      });
+
+      dom.inpTacticGainEur.addEventListener('input', function () {
+        var eur = parseNum(dom.inpTacticGainEur.value);
+        var ref = getRefBuyPrice();
+        if (!isNaN(eur) && ref > 0) {
+          dom.chkTacticGain.checked = true;
+          dom.inpTacticGainPct.value = (((eur - ref) / ref) * 100).toFixed(2).replace('.', ',');
+        }
+      });
+
+      dom.inpTacticLossPct.addEventListener('input', function () {
+        var pct = parseNum(dom.inpTacticLossPct.value);
+        if (!isNaN(pct)) {
+          dom.chkTacticLoss.checked = true;
+          dom.inpTacticLossEur.value = fmtInput(getRefBuyPrice() * (1 - Math.abs(pct) / 100));
+        }
+      });
+
+      dom.inpTacticLossEur.addEventListener('input', function () {
+        var eur = parseNum(dom.inpTacticLossEur.value);
+        var ref = getRefBuyPrice();
+        if (!isNaN(eur) && ref > 0) {
+          dom.chkTacticLoss.checked = true;
+          dom.inpTacticLossPct.value = (((ref - eur) / ref) * 100).toFixed(2).replace('.', ',');
+        }
+      });
+
+      /* ======================================================================
+         9. VALIDATION RÉALISTE CRÉDIT AGRICOLE & ÉVALUATION DU SCÉNARIO
+         ====================================================================== */
+      function collectOrder() {
+        var mod = getSelectedModality();
+        return {
+          side: state.side,
+          modality: mod,
+          limite: parseNum(dom.inpLimite.value),
+          plageLimite: parseNum(dom.inpPlageLimite.value),
+          plageSeuil: parseNum(dom.inpPlageSeuil.value),
+          seuil: parseNum(dom.inpSeuil.value),
+          trailPlage: dom.chkTrailPlage.checked,
+          trailSeuil: dom.chkTrailSeuil.checked,
+          validity: getSelectedValidity(),
+          customDate: dom.inpCustomDate.value,
+          tactic: dom.chkTacticToggle.checked && !dom.tacticSection.classList.contains('hidden'),
+          tacticGainOn: dom.chkTacticGain.checked,
+          tacticGainEur: parseNum(dom.inpTacticGainEur.value),
+          tacticLossOn: dom.chkTacticLoss.checked,
+          tacticLossEur: parseNum(dom.inpTacticLossEur.value),
+          tacticLossTrail: dom.chkTacticLossTrail.checked
+        };
+      }
+
+      function validateCAInterface(o, st) {
+        // Champs requis
+        if (o.modality === 'limite' && (isNaN(o.limite) || o.limite <= 0)) {
+          return { block: true, title: 'Champ manquant', msg: 'Veuillez saisir un prix dans "Limite du cours (€)".' };
+        }
+        if (o.modality === 'seuil' && (isNaN(o.seuil) || o.seuil <= 0)) {
+          return { block: true, title: 'Champ manquant', msg: 'Veuillez saisir un prix dans "Seuil de déclenchement (€)".' };
+        }
+        if (o.modality === 'plage') {
+          if (isNaN(o.plageLimite) || isNaN(o.plageSeuil)) {
+            return { block: true, title: 'Champs manquants', msg: 'En Plage de déclenchement, renseignez la Limite ET le Seuil.' };
+          }
+          if (o.side === 'buy' && o.plageLimite <= o.plageSeuil) {
+            return {
+              block: true,
+              title: 'Ordre des bornes inversé (Achat)',
+              msg: 'À l’achat, la Limite est un plafond : elle doit être STRICTEMENT SUPÉRIEURE au Seuil. Attention : le champ Limite est affiché en premier à l’écran !'
+            };
+          }
+          if (o.side === 'sell' && o.plageLimite >= o.plageSeuil) {
+            return {
+              block: true,
+              title: 'Ordre des bornes inversé (Vente)',
+              msg: 'À la vente, la Limite est un plancher : elle doit être STRICTEMENT INFÉRIEURE au Seuil. Attention : le champ Limite est affiché en premier à l’écran !'
+            };
+          }
+        }
+
+        // Règle CA des ±1 % sur Ordre tactique
+        if (o.tactic) {
+          var ref = (o.modality === 'limite' && !isNaN(o.limite)) ? o.limite : st.price;
+          if (!o.tacticGainOn && !o.tacticLossOn) {
+            return { block: true, title: 'Ordre tactique incomplet', msg: 'Cochez au moins "Sécuriser le gain" ou "Limiter la perte".' };
+          }
+          if (o.tacticGainOn) {
+            if (isNaN(o.tacticGainEur) || o.tacticGainEur < ref * 1.01 - 0.001) {
+              return {
+                block: true,
+                title: 'Opération non autorisée',
+                msg: 'Le cours de protection gain doit respecter un écart minimum de 1 % par rapport à votre cours d’achat (minimum ' + fmtEur(ref * 1.01) + ').'
+              };
+            }
+          }
+          if (o.tacticLossOn) {
+            if (isNaN(o.tacticLossEur) || o.tacticLossEur > ref * 0.99 + 0.001) {
+              return {
+                block: true,
+                title: 'Opération non autorisée',
+                msg: 'Le cours de protection perte doit respecter un écart minimum de 1 % par rapport à votre cours d’achat (maximum ' + fmtEur(ref * 0.99) + ').'
+              };
+            }
+          }
+        }
+
+        return { block: false };
+      }
+
+      function handleOrderSubmit(e) {
+        e.preventDefault();
+        if (state.mode === 'exam' && state.examLocked) return;
+
+        hideError();
+        var sc = getCurrentScenario();
+        var st = STOCKS[sc.stock];
+        var order = collectOrder();
+
+        // 1) Vérification des blocages réalistes Crédit Agricole
+        var caCheck = validateCAInterface(order, st);
+        if (caCheck.block) {
+          showError(caCheck.title, caCheck.msg);
+          return;
+        }
+
+        // 2) Détection immédiate du piège "Cours limité vente sous le cours"
+        var evalRes;
+        if (order.side === 'sell' && order.modality === 'limite' && order.limite < st.price) {
+          evalRes = {
+            ok: false,
+            anim: 'immediate_sell',
+            msg: 'Vente immédiate au marché ! Une limite de vente (' + fmtEur(order.limite) + ') sous le cours actuel (' + fmtEur(st.price) + ') veut dire "vendre à ce prix ou plus cher" et s’exécute tout de suite ! Pour un stop-loss, utilisez Seuil de déclenchement.'
+          };
+        } else {
+          evalRes = sc.evaluate(order);
+        }
+
+        // 3) Affichage du verdict et lancement de l'animation Canvas + check Manim
+        showResult(sc, st, order, evalRes);
+
+        if (state.mode === 'guided') {
+          if (evalRes.ok) {
+            state.completedWorkshops[sc.id] = true;
+            renderWorkshopStrip();
+          }
+          dom.btnNextStep.textContent = state.workshopIdx < WORKSHOPS.length - 1 ? 'Atelier suivant →' : 'Passer au Coin Exam →';
+          dom.btnNextStep.classList.remove('hidden');
+        } else {
+          // Mode Exam : verrouillage après réponse
+          state.examLocked = true;
+          dom.btnSubmit.disabled = true;
+          state.examResults.push({
+            id: sc.id,
+            label: sc.label,
+            ok: evalRes.ok,
+            workshopLink: sc.workshopLink
+          });
+          updateExamBar();
+          dom.btnNextStep.textContent = state.examIdx < EXAM_QUESTIONS.length - 1 ? 'Question suivante →' : 'Voir mon bilan final →';
+          dom.btnNextStep.classList.remove('hidden');
+        }
+      }
+
+      /* ======================================================================
+         10. AFFICHAGE RÉSULTAT + SLOT VIDÉO MANIM + ANIMATION CANVAS HiDPI
+         ====================================================================== */
+      function showResult(sc, st, order, evalRes) {
+        dom.resultPanel.classList.add('visible');
+        dom.verdictBanner.className = 'verdict-banner ' + (evalRes.ok ? 'ok' : 'ko');
+        dom.verdictTitle.textContent = evalRes.ok ? '✓ Bien joué ! Ordre validé' : '✕ Attention au piège !';
+        dom.verdictText.textContent = evalRes.msg;
+
+        // Préparation du slot vidéo Manim
+        checkManimVideo(sc.videoId);
+
+        // Lancement de l'animation Canvas
+        state.lastAnimConfig = { type: evalRes.anim, stock: st, order: order };
+        switchMediaTab('canvas');
+        startCanvasAnimation(state.lastAnimConfig);
+
+        // Scroll doux sur mobile vers le résultat
+        if (window.innerWidth < 920) {
+          dom.resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      function switchMediaTab(tab) {
+        var isCanvas = tab === 'canvas';
+        dom.tabCanvas.classList.toggle('active', isCanvas);
+        dom.tabVideo.classList.toggle('active', !isCanvas);
+        dom.canvasWrap.style.display = isCanvas ? 'block' : 'none';
+        dom.videoWrap.style.display = isCanvas ? 'none' : 'block';
+        dom.btnReplay.style.display = isCanvas ? 'inline-block' : 'none';
+      }
+
+      function checkManimVideo(videoId) {
+        var path = './videos/' + videoId + '.mp4';
+        dom.tabVideo.classList.add('hidden');
+        dom.manimSlotBadge.textContent = 'Emplacement vidéo Manim prêt : videos/' + videoId + '.mp4';
+        dom.manimSlotBadge.style.display = 'inline-block';
+
+        // Test silencieux de présence du fichier vidéo
+        var probe = document.createElement('video');
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = function () {
+          dom.manimVideo.src = path;
+          dom.tabVideo.classList.remove('hidden');
+          dom.manimSlotBadge.style.display = 'none';
+        };
+        probe.onerror = function () {
+          dom.tabVideo.classList.add('hidden');
+        };
+        probe.src = path;
+      }
+
+      /* ======================================================================
+         11. MOTEUR D'ANIMATION CANVAS HTML5 (HiDPI)
+         ====================================================================== */
+      function startCanvasAnimation(cfg) {
+        if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+        var canvas = dom.canvas;
+        var rect = dom.canvasWrap.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        var W = Math.max(300, rect.width);
+        var H = Math.max(220, rect.height);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        var ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        var st = cfg.stock;
+        var p0 = st.price;
+        var pts = [];
+        var minP, maxP;
+        var execIdx = 0;
+        var execLabel = '';
+        var trailPts = null;
+        var ocoCanceled = false;
+        var lineLimit = null;
+        var lineSeuil = null;
+        var gapNote = '';
+
+        // Construction des courbes réalistes selon le scénario
+        if (cfg.type === 'limit_buy') {
+          var target = !isNaN(cfg.order.limite) ? cfg.order.limite : st.s1;
+          lineLimit = target;
+          pts = [p0, p0 * 1.005, p0 - (p0 - target) * 0.4, p0 - (p0 - target) * 0.8, target, target * 1.012, target * 1.028, target * 1.035];
+          execIdx = 4;
+          execLabel = 'Achat exécuté : ' + fmtEur(target);
+        } else if (cfg.type === 'limit_sell') {
+          var tSell = !isNaN(cfg.order.limite) ? cfg.order.limite : st.r1;
+          lineLimit = tSell;
+          pts = [p0, p0 * 0.99, p0 + (tSell - p0) * 0.45, p0 + (tSell - p0) * 0.8, tSell, tSell * 0.985, tSell * 0.97];
+          execIdx = 4;
+          execLabel = 'Vente exécutée : ' + fmtEur(tSell);
+        } else if (cfg.type === 'immediate_sell') {
+          lineLimit = !isNaN(cfg.order.limite) ? cfg.order.limite : p0 * 0.98;
+          pts = [p0, p0 * 1.006, p0 * 1.015, p0 * 1.025, p0 * 1.03];
+          execIdx = 0;
+          execLabel = 'VENDU AUSSITÔT à ' + fmtEur(p0) + ' !';
+        } else if (cfg.type === 'stop_fixe') {
+          var sFix = !isNaN(cfg.order.seuil) ? cfg.order.seuil : p0 * 0.9875;
+          lineSeuil = sFix;
+          pts = [p0, p0 * 1.005, p0 * 0.996, sFix, sFix * 0.985, sFix * 0.975];
+          execIdx = 3;
+          execLabel = 'Stop touché : vendu ~' + fmtEur(sFix);
+        } else if (cfg.type === 'trailing') {
+          var sInit = !isNaN(cfg.order.seuil) ? cfg.order.seuil : p0 * 0.975;
+          var gap = Math.max(p0 * 0.01, p0 - sInit);
+          var peak = p0 + gap * 1.8;
+          var exitP = peak - gap;
+          pts = [p0, p0 + gap * 0.7, p0 + gap * 0.5, p0 + gap * 1.3, peak, peak - gap * 0.45, exitP, exitP - gap * 0.6];
+          trailPts = [];
+          var best = p0;
+          for (var i = 0; i < pts.length; i++) {
+            if (i <= 6) {
+              if (pts[i] > best) best = pts[i];
+              trailPts.push(best - gap);
+            }
+          }
+          execIdx = 6;
+          execLabel = 'Suiveur déclenché : ' + fmtEur(exitP);
+        } else if (cfg.type === 'dividend_trap') {
+          var sDiv = !isNaN(cfg.order.seuil) ? cfg.order.seuil : p0 - 1.60;
+          lineSeuil = sDiv;
+          pts = [p0, p0 + 0.2, p0 - 0.1, sDiv - 0.15, sDiv + 0.4, sDiv + 0.8];
+          execIdx = 3;
+          execLabel = '9h00 Dividende −0,90 € → Stop sauté !';
+        } else if (cfg.type === 'tactic') {
+          var gT = !isNaN(cfg.order.tacticGainEur) ? cfg.order.tacticGainEur : st.r1;
+          var lT = !isNaN(cfg.order.tacticLossEur) ? cfg.order.tacticLossEur : st.s1;
+          lineLimit = gT;
+          lineSeuil = lT;
+          pts = [p0, p0 + (gT - p0) * 0.25, p0 + (gT - p0) * 0.15, p0 + (gT - p0) * 0.65, gT, gT * 0.992];
+          execIdx = 4;
+          ocoCanceled = true;
+          execLabel = 'Gain touché (' + fmtEur(gT) + ') → Stop annulé (OCO)';
+        } else if (cfg.type === 'plage_buy') {
+          lineSeuil = !isNaN(cfg.order.plageSeuil) ? cfg.order.plageSeuil : st.r1;
+          lineLimit = !isNaN(cfg.order.plageLimite) ? cfg.order.plageLimite : st.r1 + 0.60;
+          var fill = (lineSeuil + lineLimit) / 2;
+          pts = [p0, p0 + (lineSeuil - p0) * 0.4, p0 + (lineSeuil - p0) * 0.85, fill, lineLimit * 1.015, lineLimit * 1.03];
+          execIdx = 3;
+          execLabel = 'Cassure R1 → Achat à ' + fmtEur(fill);
+        } else if (cfg.type === 'plage_sell') {
+          lineSeuil = !isNaN(cfg.order.plageSeuil) ? cfg.order.plageSeuil : st.s1;
+          lineLimit = !isNaN(cfg.order.plageLimite) ? cfg.order.plageLimite : st.s1 - 0.40;
+          var fillS = (lineSeuil + lineLimit) / 2;
+          pts = [p0, p0 * 0.98, p0 * 0.95, fillS, lineLimit * 0.97, lineLimit * 0.94];
+          execIdx = 3;
+          execLabel = 'Vendu dans la plage : ' + fmtEur(fillS);
+          gapNote = 'Si gap < ' + fmtEur(lineLimit) + ' : non exécuté';
+        } else {
+          // etf_stop
+          var dip = p0 * 0.96;
+          lineSeuil = dip;
+          pts = [p0, p0 * 1.01, p0 * 0.985, dip, p0 * 1.005, p0 * 1.035, p0 * 1.06];
+          execIdx = 3;
+          execLabel = 'Stop touché (−4 %)… l’ETF repart sans vous !';
+        }
+
+        // Bornes Y
+        var allVals = pts.concat([st.s1, st.r1]);
+        if (lineLimit !== null) allVals.push(lineLimit);
+        if (lineSeuil !== null) allVals.push(lineSeuil);
+        if (trailPts) allVals = allVals.concat(trailPts);
+        minP = Math.min.apply(null, allVals);
+        maxP = Math.max.apply(null, allVals);
+        var padY = (maxP - minP) * 0.18 || 1;
+        minP -= padY;
+        maxP += padY;
+
+        var marginL = 56, marginR = 16, marginT = 24, marginB = 28;
+        var plotW = W - marginL - marginR;
+        var plotH = H - marginT - marginB;
+
+        function xOf(i) { return marginL + (i / (pts.length - 1)) * plotW; }
+        function yOf(p) { return marginT + (1 - (p - minP) / (maxP - minP)) * plotH; }
+
+        var progress = 0;
+        var totalSteps = 55;
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#FAFDFC';
+          ctx.fillRect(0, 0, W, H);
+
+          // Repères S1 et R1 discrets
+          ctx.font = '600 10.5px sans-serif';
+          ctx.setLineDash([2, 4]);
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          [
+            { val: st.r1, lbl: 'R1 ' + fmtEur(st.r1) },
+            { val: st.s1, lbl: 'S1 ' + fmtEur(st.s1) }
+          ].forEach(function (ref) {
+            var y = yOf(ref.val);
+            ctx.beginPath();
+            ctx.moveTo(marginL, y);
+            ctx.lineTo(W - marginR, y);
+            ctx.stroke();
+            ctx.fillStyle = '#64748B';
+            ctx.textAlign = 'right';
+            ctx.fillText(ref.lbl, marginL - 6, y + 3.5);
+          });
+          ctx.setLineDash([]);
+
+          // Ligne de limite (trait plein)
+          if (lineLimit !== null) {
+            var yL = yOf(lineLimit);
+            ctx.strokeStyle = '#007D69';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(marginL, yL);
+            ctx.lineTo(W - marginR, yL);
+            ctx.stroke();
+            ctx.fillStyle = '#005A4B';
+            ctx.textAlign = 'left';
+            ctx.fillText('Limite ' + fmtEur(lineLimit), marginL + 4, yL - 5);
+          }
+
+          // Ligne de seuil (pointillé rouge)
+          if (lineSeuil !== null) {
+            var yS = yOf(lineSeuil);
+            ctx.strokeStyle = ocoCanceled && progress >= totalSteps * 0.7 ? '#94A3B8' : '#C62828';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([6, 4]);
+            ctx.beginPath();
+            ctx.moveTo(marginL, yS);
+            ctx.lineTo(W - marginR, yS);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = ocoCanceled && progress >= totalSteps * 0.7 ? '#64748B' : '#C62828';
+            ctx.textAlign = 'left';
+            ctx.fillText((ocoCanceled && progress >= totalSteps * 0.7 ? 'OCO : annulé (' : 'Seuil ') + fmtEur(lineSeuil) + (ocoCanceled && progress >= totalSteps * 0.7 ? ')' : ''), marginL + 4, yS + 13);
+          }
+
+          // Fraction d'avancement de la courbe
+          var ratio = Math.min(1, progress / totalSteps);
+          var maxFloatIdx = ratio * (pts.length - 1);
+          var wholeIdx = Math.floor(maxFloatIdx);
+          var frac = maxFloatIdx - wholeIdx;
+
+          // Courbe suiveur en escalier
+          if (trailPts) {
+            ctx.strokeStyle = '#C62828';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 3]);
+            ctx.beginPath();
+            var tMax = Math.min(wholeIdx, trailPts.length - 1);
+            for (var t = 0; t <= tMax; t++) {
+              var tx = xOf(t);
+              var ty = yOf(trailPts[t]);
+              if (t === 0) ctx.moveTo(tx, ty);
+              else ctx.lineTo(tx, ty);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // Courbe de prix
+          ctx.strokeStyle = '#0F2A33';
+          ctx.lineWidth = 2.6;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          for (var i = 0; i <= wholeIdx; i++) {
+            var px = xOf(i);
+            var py = yOf(pts[i]);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          if (wholeIdx < pts.length - 1) {
+            var nx = xOf(wholeIdx) + (xOf(wholeIdx + 1) - xOf(wholeIdx)) * frac;
+            var ny = yOf(pts[wholeIdx]) + (yOf(pts[wholeIdx + 1]) - yOf(pts[wholeIdx])) * frac;
+            ctx.lineTo(nx, ny);
+          }
+          ctx.stroke();
+
+          // Point d'exécution + étiquette
+          if (maxFloatIdx >= execIdx) {
+            var ex = xOf(execIdx);
+            var ey = yOf(pts[execIdx]);
+            ctx.fillStyle = cfg.type === 'etf_stop' || cfg.type === 'immediate_sell' || cfg.type === 'dividend_trap' ? '#C62828' : '#007D69';
+            ctx.beginPath();
+            ctx.arc(ex, ey, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Bulle texte en bas du canvas
+            ctx.font = '700 12px sans-serif';
+            ctx.fillStyle = '#0F2A33';
+            ctx.textAlign = 'center';
+            ctx.fillText(execLabel, W / 2, H - 8);
+          }
+
+          if (gapNote && ratio > 0.85) {
+            ctx.font = '600 10.5px sans-serif';
+            ctx.fillStyle = '#B45309';
+            ctx.textAlign = 'right';
+            ctx.fillText(gapNote, W - marginR, 14);
+          }
+
+          if (progress < totalSteps) {
+            progress++;
+            state.animFrameId = requestAnimationFrame(drawFrame);
+          }
+        }
+
+        drawFrame();
+      }
+
+      /* ======================================================================
+         12. BILAN FINAL DU COIN EXAM
+         ====================================================================== */
+      function showExamSummary() {
+        dom.workspace.classList.add('hidden');
+        dom.examSummaryCard.classList.add('visible');
+
+        var score = state.examResults.filter(function (r) { return r.ok; }).length;
+        dom.finalScore.textContent = score + ' / ' + EXAM_QUESTIONS.length;
+
+        var msg = '';
+        if (score === 8) msg = 'Sans-faute ! Tu maîtrises 100 % des ordres et des pièges Crédit Agricole.';
+        else if (score >= 6) msg = 'Très solide ! Encore 1 ou 2 réflexes à affiner dans le Parcours guidé.';
+        else if (score >= 4) msg = 'Bon début ! Revois les ateliers ratés pour éviter les pièges d’interface.';
+        else msg = 'Le Parcours guidé va t’aider à prendre les bons automatismes en 5 minutes.';
+        dom.finalAppreciation.textContent = msg;
+
+        dom.recapTbody.innerHTML = '';
+        state.examResults.forEach(function (res, i) {
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><strong>' + (i + 1) + '</strong></td>' +
+            '<td>' + res.label + '</td>' +
+            '<td><span class="status-pill ' + (res.ok ? 'ok' : 'ko') + '">' + (res.ok ? 'Réussi' : 'Raté') + '</span></td>';
+          dom.recapTbody.appendChild(tr);
+        });
+      }
+
+      /* ======================================================================
+         13. ÉCOUTEURS D'ÉVÉNEMENTS
+         ====================================================================== */
+      function switchMode(mode) {
+        state.mode = mode;
+        dom.btnModeGuided.classList.toggle('active', mode === 'guided');
+        dom.btnModeExam.classList.toggle('active', mode === 'exam');
+        dom.guidedStrip.classList.toggle('hidden', mode !== 'guided');
+        dom.examStrip.classList.toggle('hidden', mode !== 'exam');
+
+        if (mode === 'exam') {
+          state.examIdx = 0;
+          state.examResults = [];
+        }
+        loadScenario();
+      }
+
+      dom.btnModeGuided.addEventListener('click', function () { switchMode('guided'); });
+      dom.btnModeExam.addEventListener('click', function () { switchMode('exam'); });
+
+      dom.btnSideBuy.addEventListener('click', function () { setSide('buy'); });
+      dom.btnSideSell.addEventListener('click', function () { setSide('sell'); });
+
+      dom.form.querySelectorAll('input[name="modality"]').forEach(function (r) {
+        r.addEventListener('change', function () { selectModality(r.value); });
+      });
+
+      dom.form.querySelectorAll('input[name="validity"]').forEach(function (r) {
+        r.addEventListener('change', function () { selectValidity(r.value); });
+      });
+
+      dom.chkTacticToggle.addEventListener('change', function () {
+        dom.tacticCards.classList.toggle('open', dom.chkTacticToggle.checked);
+        hideError();
+      });
+
+      dom.btnToggleHint.addEventListener('click', function () {
+        dom.hintContent.classList.toggle('open');
+      });
+
+      dom.form.addEventListener('submit', handleOrderSubmit);
+
+      dom.tabCanvas.addEventListener('click', function () { switchMediaTab('canvas'); });
+      dom.tabVideo.addEventListener('click', function () { switchMediaTab('video'); });
+      dom.btnReplay.addEventListener('click', function () {
+        if (state.lastAnimConfig) startCanvasAnimation(state.lastAnimConfig);
+      });
+
+      dom.btnNextStep.addEventListener('click', function () {
+        if (state.mode === 'guided') {
+          if (state.workshopIdx < WORKSHOPS.length - 1) {
+            state.workshopIdx++;
+            loadScenario();
+          } else {
+            switchMode('exam');
+          }
+        } else {
+          if (state.examIdx < EXAM_QUESTIONS.length - 1) {
+            state.examIdx++;
+            loadScenario();
+          } else {
+            showExamSummary();
+          }
+        }
+      });
+
+      dom.btnRestartExam.addEventListener('click', function () {
+        switchMode('exam');
+      });
+
+      dom.btnReviewGuided.addEventListener('click', function () {
+        var firstFailed = state.examResults.find(function (r) { return !r.ok; });
+        state.workshopIdx = firstFailed ? Math.max(0, firstFailed.workshopLink - 1) : 0;
+        switchMode('guided');
+      });
+
+      window.addEventListener('resize', function () {
+        if (state.lastAnimConfig && dom.resultPanel.classList.contains('visible')) {
+          startCanvasAnimation(state.lastAnimConfig);
+        }
+      });
+
+      // Démarrage initial
+      window.onload = function () {
+        loadScenario();
+      };
+    })();
+  </script>
+</body>
+</html>
